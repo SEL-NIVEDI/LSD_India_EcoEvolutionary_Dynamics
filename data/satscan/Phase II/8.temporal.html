@@ -1,0 +1,640 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"> 
+ <html lang="en"> 
+     <head> 
+         <title>Cluster Temporal Graph</title> 
+         <meta http-equiv="content-type" content="text/html; charset=utf-8"> 
+         <link rel="stylesheet" href="https://www.satscan.org/javascript/highcharts/highcharts-6.0.3/code/css/highcharts.css" type="text/css">
+         <style type="text/css"> 
+         body{font:100% Arial,Helvetica;background:#9ea090} 
+         .chart-options{display:none} 
+         .show-chart-options,.hide-chart-options{color:#13369f;border:1px solid #d7e9ed;margin-top:3px;-webkit-border-radius:3px;-moz-border-radius:3px} 
+         .show-chart-options a,.hide-chart-options a{color:#13369f;background-color:#f5f8fa;font-size:11px;text-decoration:none;padding:4px 6px;display:block} 
+         .show-chart-options a{padding-left:24px;background-image:url('https://www.satscan.org/images/down_grip.png');background-position:5px 4px;background-repeat:no-repeat;color:#13369f} 
+         .hide-chart-options a{padding-left:24px;background-image:url('https://www.satscan.org/images/up_grip.png');background-position:5px 4px;background-repeat:no-repeat;color:#13369f} 
+         .show-chart-options a:hover{background-color:#d9e6ec;color:#13369f;text-decoration:underline;background-image:url('https://www.satscan.org/images/down_grip_selected.png')} 
+         .hide-chart-options a{border-top:1px solid #d7e9ed;background-image:url('https://www.satscan.org/images/up_grip.png')} 
+         .hide-chart-options a:hover{background-color:#d9e6ec;color:#13369f;text-decoration:underline;background-image:url('https://www.satscan.org/images/up_grip_selected.png')} 
+         .chart-options{padding:10px 0 10px 0;background-color:#e6eef2;border:1px solid silver} 
+         .options-row{margin:0 10px 10px 10px} 
+         .options-row>label:first-child, .options-row detail{color:#13369f;font-weight:bold} 
+         .options-row input[type='radio']{margin:5px} 
+         .options-table h4{text-align:center;color:#13369f;font-weight:bold;margin:0} 
+         .options-table th{vertical-align:top;text-align:right;color:#13369f} 
+         .help-block{font-size:11px;color:#666;font-style:oblique;margin:0} 
+         </style> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/jquery/jquery-1.9.0/jquery-1.9.0.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/highcharts/highcharts-6.0.3/code/js/highcharts.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/highcharts/highcharts-6.0.3/code/js/modules/exporting.js'></script> 
+         <script type='text/javascript'> 
+             var charts = {}; 
+             $(document).ready(function () { 
+ 			    try { 
+                 
+                 var chart_1_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_1_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #1', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [29465,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [37690,15034] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [57691.65,24330.60] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [29465,0] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [166.76,0] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.65,0.62] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [176.69,0] }]
+                 }); 
+                 charts['chart_1_1'] = chart_1_1;
+
+                 var chart_2_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_2_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #2', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [29390,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [37765,8690] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [56669.04,23216.75] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [29390,6344] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1189.36,1113.85] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.67,0.37] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [24.71,5.70] }]
+                 }); 
+                 charts['chart_2_1'] = chart_2_1;
+
+                 var chart_3_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_3_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #3', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [22,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67133,15034] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [52953.32,24082.28] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [22,0] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [4905.09,248.32] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.27,0.62] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.0045,0] }]
+                 }); 
+                 charts['chart_3_1'] = chart_3_1;
+
+                 var chart_4_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_4_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #4', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [118,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67037,14974] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [53064.64,23038.44] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [118,60] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [4793.77,1292.16] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.26,0.65] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.025,0.046] }]
+                 }); 
+                 charts['chart_4_1'] = chart_4_1;
+
+                 var chart_5_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_5_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #5', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [8,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67147,15031] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [54247.90,22946.58] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [8,3] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [3610.51,1384.02] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.24,0.66] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.0022,0.0022] }]
+                 }); 
+                 charts['chart_5_1'] = chart_5_1;
+
+                 var chart_6_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_6_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #6', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [null,59] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67140,14975] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [55858.12,20649.23] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [15,59] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [2000.28,3681.36] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.20,0.73] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.0075,0.016] }]
+                 }); 
+                 charts['chart_6_1'] = chart_6_1;
+
+                 var chart_7_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_7_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #7', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [8,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67147,15034] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [54916.64,24221.06] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [8,0] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [2941.76,109.53] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.22,0.62] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.0027,0] }]
+                 }); 
+                 charts['chart_7_1'] = chart_7_1;
+
+                 var chart_8_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_8_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #8', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [null,19] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [66720,15015] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [55372.14,22316.31] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [435,19] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [2486.27,2014.29] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.20,0.67] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.17,0.0094] }]
+                 }); 
+                 charts['chart_8_1'] = chart_8_1;
+
+                 var chart_9_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_9_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #9', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [131,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [67024,15034] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [55557.60,24054.61] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [131,0] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [2300.81,275.98] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.21,0.62] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.057,0] }]
+                 }); 
+                 charts['chart_9_1'] = chart_9_1;
+
+                 var chart_10_1 = new Highcharts.Chart({ 
+                     chart: { renderTo: 'chart_10_1', zoomType:'x', resetZoomButton: {relativeTo: 'chart', position: {x: -80, y: 10}, theme: {fill: 'white',stroke: 'silver',r: 0,states: {hover: {fill: '#41739D', style: { color: 'white' } } } } }, marginBottom: 110, borderColor: '#888888', plotBackgroundColor: '#e6e7e3', borderRadius: 0, borderWidth: 1, marginRight: 80 }, 
+                     title: { text: 'Cluster #10', align: 'center' }, 
+                     exporting: {filename: 'cluster_graph'}, 
+                     plotOptions: { column: { grouping: false }}, 
+                     tooltip: { crosshairs: true, shared: true, formatter: function(){var is_cluster = false;var has_observed = false;$.each(this.points, function(i, point) {if (point.series.options.id == 'cluster') {is_cluster = true;}if (point.series.options.id == 'obs') {has_observed = true;}});var s = '<b>'+ this.x +'</b>'; if (is_cluster) {s+= '<br/><b>Cluster Point</b>';}$.each(this.points,function(i, point){if (point.series.options.id == 'cluster'){if (!has_observed) {s += '<br/>Observed: '+ point.y;}} else {s += '<br/>'+ point.series.name +': '+ point.y;}});return s;}, }, 
+                     legend: { backgroundColor: '#F5F5F5', verticalAlign: 'top', y: 40 }, 
+ 					xAxis: [{ categories: ['2021/7','2021/10'], tickmarkPlacement: 'on', labels: { step: 1, rotation: -45, align: 'right' }, tickInterval: 1 }], 
+                     yAxis: [{ title: { enabled: true, text: 'Number of Cases', style: { fontWeight: 'normal' } }, min: 0, showEmpty: false }, { title: { enabled: true, text: 'Observed / Expected', style: { fontWeight: 'normal' } }, min: 0, opposite: true, showEmpty: false }], 
+                     navigation: { buttonOptions: { align: 'right' } }, 
+                     series: [{ id: 'cluster', zIndex: 5, type: 'column', name: 'Cluster', color: '#AA4643', yAxis: 0, marker: { enabled: true, symbol: 'circle', radius: 0 }, data: [276,null] },{ id: 'obs', zIndex: 1, type: 'column', name: 'Observed (Outside Cluster)', color: '#4572A7', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [66879,15034] },{ id: 'exp', zIndex: 2, type: 'line', name: 'Expected (Outside Cluster)', color: '#89A54E', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [55355.48,24305.99] },{ id: 'cluster_obs', zIndex: 3, type: 'column', name: 'Observed (Inside Cluster)', color: '#003264', yAxis: 0, marker: { enabled: true, symbol: 'square', radius: 0 }, data: [276,0] },{ id: 'cluster_exp', zIndex: 4, type: 'line', name: 'Expected (Inside Cluster)', color: '#394521', yAxis: 0, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [2502.93,24.61] },{ id: 'obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Outside Cluster)', color: '#00FF00', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [1.21,0.62] },{ id: 'cluster_obs_exp', zIndex: 2, type: 'line', name: 'Observed / Expected (Inside Cluster)', color: '#FF8000', yAxis: 1, marker: { enabled: true, symbol: 'triangle', radius: 0 }, data: [0.11,0] }]
+                 }); 
+                 charts['chart_10_1'] = chart_10_1;
+   
+
+                 $('.chart-section').each(function() { $(this).find('.title-setter').val(charts[$(this).find('.highchart-container').first().attr('id')].title.textStr); }); 
+                 $('.title-setter').keyup(function(){ charts[$(this).parents('.chart-section').find('.highchart-container').first().attr('id')].setTitle({text: $( this ).val()}); }); 
+                 $('.show-chart-options a').click(function(event) { event.preventDefault(); $(this).parents('.options').find('.chart-options').show().end().find('.show-chart-options').hide(); }); 
+                 $('.hide-chart-options a').click(function(event) { event.preventDefault(); $(this).parents('.options').find('.chart-options').hide().end().find('.show-chart-options').show(); }); 
+                 $('.options-row input[type="radio"]').click(function(event) { 
+                     var series_type = $(this).attr('series-type'); 
+                     var chart = charts[$(this).parents('.chart-section').find('.highchart-container').first().attr('id')]; 
+                     $.each($(this).attr('series-id').split(','), function(index, value) { chart.get(value).update({type:series_type}, true); }); 
+                 }); 
+                 $('.options-row input[type="checkbox"]').click(function(event) { 
+                     var chart = charts[$(this).parents('.chart-section').find('.highchart-container').first().attr('id')]; 
+                     if ($(this).is(':checked')) { 
+                         chart.xAxis[0].addPlotBand({color: '#FFB3B3', from: $(this).attr('start-idx'), to: $(this).attr('end-idx'), id: 'band', zindex:0}); 
+                         chart.xAxis[0].addPlotLine({id:'start',color: '#FF0000', width: 1, value: $(this).attr('start-idx'), zIndex: 5 }); 
+                         chart.xAxis[0].addPlotLine({id:'end',color: '#FF0000', width: 1, value: $(this).attr('end-idx'), zIndex: 5 }); 
+                     } else { 
+                         chart.xAxis[0].removePlotBand('band' ); 
+                         chart.xAxis[0].removePlotLine('start'); 
+                         chart.xAxis[0].removePlotLine('end'); 
+                     } 
+                 }); 
+ 				} catch (error) { 
+ 				   $('#load_error').html('There was a problem loading the graph. Please <a href="mailto:techsupport@satscan.org?Subject=Graph%20Error" target="_top">email</a> technical support and attach the file:<br/>' + window.location.href.replace('file:///', '').replace(/%20/g, ' ') ).show(); 
+              	   throw( error ); 
+                 } 
+             }); 
+         </script> 
+     </head> 
+     <body> 
+         <!--[if lt IE 9]> 
+         <div id="ie" style="z-index:255;border-top:5px solid #fff;border-bottom:5px solid #fff;background-color:#c00; color:#fff;"><div class="iewrap" style="border-top:5px solid #e57373;border-bottom:5px solid #e57373;"><div class="iehead" style="margin: 14px 14px;font-size: 20px;">Notice to Internet Explorer users!</div><div class="iebody" style="font-size: 14px;line-height: 14px;margin: 14px 28px;">It appears that you are using Internet Explorer, <strong>this page may not display correctly with versions 8 or earlier of this browser</strong>.<br /><br /> 
+             <i>This page is known to display correctly with the following browsers: Safari 4+, Firefox 3+, Opera 10+ and Google Chrome 5+.</i> 
+         </div></div></div> 
+         <![endif]-->         
+         <body style="margin:0;background-color: #fff;"> 
+         <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#F8FAFA" style="border-bottom: 3px double navy;"> 
+         <tbody><tr> 
+         <td width="120" align="center" bgcolor="#DBD7DB"><img src="https://www.satscan.org/images/swe2.jpg" alt="&Ouml;stersund map" title="&Ouml;stersund map" width="120" height="115" hspace="1" border="0"></td> 
+         <td align="right" bgcolor="#D4DCE5"><img src="https://www.satscan.org/images/satscan_title2.jpg" alt="SaTScan&#0153; - Software for the spatial, temporal, and space-time scan statistics" title="SaTScan&#0153; - Software for the spatial, temporal, and space-time scan statistics" width="470" height="115"></td> 
+         <td width="25%" bgcolor="#F8FAFA" align="right"><img src="https://www.satscan.org/images/nyc2.jpg" alt="New York City map" title="New York City map" width="112" height="115" hspace="1" border="0" align="middle"></td> 
+         </tr></tbody></table> 
+ 		<div id="load_error" style="color:#101010; text-align: center;font-size: 1.2em; padding: 20px;background-color: #ece1e1; border: 1px solid #e49595; display:none;"></div> 
+                  <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_1_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_1_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_1_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_1_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_2_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_2_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_2_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_2_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_3_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_3_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_3_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_3_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_4_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_4_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_4_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_4_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_5_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_5_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_5_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_5_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_6_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_6_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_6_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_6_1_cluster_band" start-idx="1" end-idx="1"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_7_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_7_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_7_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_7_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_8_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_8_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_8_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_8_1_cluster_band" start-idx="1" end-idx="1"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_9_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_9_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_9_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_9_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+         <div style="margin:20px;" class="chart-section"> 
+             <div id="chart_10_1" class="highchart-container" style="margin-top:0px;"></div> 
+             <div class="options"> 
+                 <div class="show-chart-options"><a href="#">Show Chart Options</a></div> 
+                 <div class="chart-options"> 
+                     <div class="options-table"> 
+                       <h4>Chart Options</h4> 
+                       <div class="options-row"> 
+                           <label for="title_obs">Title</label> 
+                           <div><input type="text" style="width:95%;" class="title-setter" id="title_obs"> 
+                               <p class="help-block">Title can be changed by editing this text.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Observed Chart Type</label> 
+                           <div> 
+                             <label> 
+                               <input type="radio" name="chart_10_1_obs_series_type" series-type="column" series-id="obs,cluster,cluster_obs" checked=checked/>Histogram 
+                             </label> 
+                             <label> 
+                               <input type="radio" name="chart_10_1_obs_series_type" series-type="line" series-id="obs,cluster,cluster_obs"/>Line 
+                             </label> 
+                             <p class="help-block">Switch the series type between line and histogram.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row"> 
+                           <label>Cluster Band</label> 
+                           <div> 
+                             <label> 
+                               <input type="checkbox" name="chart_10_1_cluster_band" start-idx="0" end-idx="0"/>Show Cluster Band 
+                             </label> 
+                             <p class="help-block">Band stretching across the plot area marking cluster interval.</p> 
+                           </div> 
+                       </div> 
+                       <div class="options-row">To zoom a portion of the chart, select and drag mouse within the chart.</div> 
+                     </div> 
+                     <div class="hide-chart-options"><a href="#">Close Chart Options</a></div> 
+                 </div> 
+             </div> 
+          </div> 
+
+
+ 
+     </body> 
+ </html> 
+
+

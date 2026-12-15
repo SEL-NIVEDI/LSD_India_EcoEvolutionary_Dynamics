@@ -1,0 +1,1095 @@
+                                 _____________________________
+
+                                        SaTScan v10.1.2
+                                 _____________________________
+
+
+Program run on: Wed Feb 18 10:10:39 2026
+
+Retrospective Space-Time analysis
+scanning for clusters with high or low rates
+using the Discrete Poisson model.
+_______________________________________________________________________________________________
+
+SUMMARY OF DATA
+
+Study period.......................: 2019/12/1 to 2021/02/28
+Number of locations................: 58
+Population, averaged over time.....: 3230609
+Total number of cases..............: 468926
+Annual cases / 100000..............: 11626.2
+_______________________________________________________________________________________________
+
+CLUSTERS DETECTED
+
+1.Location IDs included.: 102, 103, 104, 81, 82, 83, 72
+  Coordinates / radius..: (20.080000 N, 78.160000 E) / 137.50 km
+  Time frame............: 2020/7/1 to 2020/10/31
+  Population............: 249831
+  Number of cases.......: 343649
+  Expected cases........: 25907.23
+  Annual cases / 100000.: 154216.4
+  Observed / expected...: 13.26
+  Relative risk.........: 46.91
+  Log likelihood ratio..: 730131.064933
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+2.Location IDs included.: 100, 101, 99
+  Coordinates / radius..: (17.790000 N, 75.480000 E) / 0 km
+  Time frame............: 2020/9/1 to 2021/2/28
+  Population............: 249189
+  Number of cases.......: 1297
+  Expected cases........: 36169.97
+  Annual cases / 100000.: 416.9
+  Observed / expected...: 0.036
+  Relative risk.........: 0.033
+  Log likelihood ratio..: 31925.123769
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+3.Location IDs included.: 91, 92, 93
+  Coordinates / radius..: (18.570000 N, 74.070000 E) / 0 km
+  Time frame............: 2020/9/1 to 2021/2/28
+  Population............: 229732
+  Number of cases.......: 1356
+  Expected cases........: 33345.79
+  Annual cases / 100000.: 472.8
+  Observed / expected...: 0.041
+  Relative risk.........: 0.038
+  Log likelihood ratio..: 28794.298874
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+4.Location IDs included.: 3, 5, 4, 90
+  Coordinates / radius..: (22.710000 N, 72.200000 E) / 333.92 km
+  Time frame............: 2020/9/1 to 2021/2/28
+  Population............: 189298
+  Number of cases.......: 140
+  Expected cases........: 27476.72
+  Annual cases / 100000.: 59.2
+  Observed / expected...: 0.0051
+  Relative risk.........: 0.0048
+  Log likelihood ratio..: 27427.055543
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+5.Location IDs included.: 7, 1, 2, 96, 97
+  Coordinates / radius..: (16.120000 N, 74.820000 E) / 110.14 km
+  Time frame............: 2020/7/1 to 2020/12/31
+  Population............: 208079
+  Number of cases.......: 888
+  Expected cases........: 30202.92
+  Annual cases / 100000.: 341.8
+  Observed / expected...: 0.029
+  Relative risk.........: 0.028
+  Log likelihood ratio..: 27141.472742
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+6.Location IDs included.: 61, 67, 64, 88, 89
+  Coordinates / radius..: (21.880000 N, 80.360000 E) / 152.60 km
+  Time frame............: 2020/7/1 to 2020/8/31
+  Population............: 196788
+  Number of cases.......: 54260
+  Expected cases........: 21370.08
+  Annual cases / 100000.: 29519.6
+  Observed / expected...: 2.54
+  Relative risk.........: 2.74
+  Log likelihood ratio..: 18908.544754
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+7.Location IDs included.: 15, 107, 108, 106, 105, 10, 59, 60, 11
+  Coordinates / radius..: (13.140000 N, 78.220000 E) / 282.73 km
+  Time frame............: 2020/5/1 to 2020/10/31
+  Population............: 245930
+  Number of cases.......: 56
+  Expected cases........: 17893.46
+  Annual cases / 100000.: 36.4
+  Observed / expected...: 0.0031
+  Relative risk.........: 0.0030
+  Log likelihood ratio..: 17862.677742
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+8.Location IDs included.: 8, 12, 19, 77, 78, 79
+  Coordinates / radius..: (17.950000 N, 77.230000 E) / 180.04 km
+  Time frame............: 2020/3/1 to 2020/8/31
+  Population............: 221600
+  Number of cases.......: 967
+  Expected cases........: 16212.17
+  Annual cases / 100000.: 693.5
+  Observed / expected...: 0.060
+  Relative risk.........: 0.058
+  Log likelihood ratio..: 12772.748378
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+9.Location IDs included.: 75, 76
+  Coordinates / radius..: (20.020000 N, 75.270000 E) / 0 km
+  Time frame............: 2020/9/1 to 2021/2/28
+  Population............: 84678
+  Number of cases.......: 56
+  Expected cases........: 12291.08
+  Annual cases / 100000.: 53.0
+  Observed / expected...: 0.0046
+  Relative risk.........: 0.0044
+  Log likelihood ratio..: 12095.635732
+  Monte Carlo rank......: 1/1000
+  P-value...............: 0.001
+
+10.Location IDs included.: 20, 21, 22, 35, 36, 37, 46, 47, 48, 49, 32, 33, 34, 23, 24, 25, 26,
+                           27, 50, 51, 52, 53, 54, 55, 56, 57, 58, 44, 45, 41, 42, 43, 38, 39,
+                           40
+   Coordinates / radius..: (9.420000 N, 76.450000 E) / 238.73 km
+   Time frame............: 2020/9/1 to 2021/2/28
+   Population............: 242602
+   Number of cases.......: 371
+   Expected cases........: 13263.01
+   Annual cases / 100000.: 325.2
+   Observed / expected...: 0.028
+   Relative risk.........: 0.027
+   Log likelihood ratio..: 11745.801139
+   Monte Carlo rank......: 1/1000
+   P-value...............: 0.001
+
+A cluster is statistically significant when its log likelihood ratio is greater than the
+critical value, which is, for significance level:
+
+Standard Monte Carlo Critical Values:
+..... 0.001: 11.268041
+...... 0.01: 9.283078
+...... 0.05: 7.583388
+_______________________________________________________________________________________________
+
+Warning: The following locations have a population totaling zero for the specified date(s).
+Location 1, 2019/12/15
+Location 1, 2020/1/15
+Location 1, 2020/2/15
+Location 1, 2020/3/15
+Location 1, 2020/4/15
+Location 1, 2020/5/15
+Location 1, 2020/6/15
+Location 1, 2020/7/15
+Location 1, 2020/10/15
+Location 1, 2020/11/15
+Location 1, 2020/12/15
+Location 1, 2021/1/15
+Location 1, 2021/2/15
+Location 10, 2019/12/15
+Location 10, 2020/1/15
+Location 10, 2020/2/15
+Location 10, 2020/3/15
+Location 10, 2020/4/15
+Location 10, 2020/5/15
+Location 10, 2020/6/15
+Location 10, 2020/7/15
+Location 10, 2020/8/15
+Location 10, 2020/9/15
+Location 10, 2020/10/15
+Location 10, 2020/11/15
+Location 10, 2020/12/15
+Location 10, 2021/2/15
+Location 100, 2019/12/15
+Location 100, 2020/1/15
+Location 100, 2020/2/15
+Location 100, 2020/3/15
+Location 100, 2020/4/15
+Location 100, 2020/5/15
+Location 100, 2020/6/15
+Location 100, 2020/7/15
+Location 100, 2020/8/15
+Location 100, 2020/9/15
+Location 100, 2021/1/15
+Location 100, 2021/2/15
+Location 102, 2019/12/15
+Location 102, 2020/1/15
+Location 102, 2020/2/15
+Location 102, 2020/3/15
+Location 102, 2020/4/15
+Location 102, 2020/5/15
+Location 102, 2020/6/15
+Location 102, 2020/9/15
+Location 102, 2020/11/15
+Location 102, 2020/12/15
+Location 102, 2021/1/15
+Location 102, 2021/2/15
+Location 105, 2019/12/15
+Location 105, 2020/1/15
+Location 105, 2020/2/15
+Location 105, 2020/3/15
+Location 105, 2020/4/15
+Location 105, 2020/5/15
+Location 105, 2020/7/15
+Location 105, 2020/8/15
+Location 105, 2020/9/15
+Location 105, 2020/10/15
+Location 105, 2020/11/15
+Location 105, 2020/12/15
+Location 105, 2021/1/15
+Location 105, 2021/2/15
+Location 106, 2019/12/15
+Location 106, 2020/1/15
+Location 106, 2020/3/15
+Location 106, 2020/4/15
+Location 106, 2020/5/15
+Location 106, 2020/6/15
+Location 106, 2020/7/15
+Location 106, 2020/8/15
+Location 106, 2020/9/15
+Location 106, 2020/10/15
+Location 106, 2020/11/15
+Location 106, 2020/12/15
+Location 106, 2021/1/15
+Location 106, 2021/2/15
+Location 107, 2019/12/15
+Location 107, 2020/1/15
+Location 107, 2020/3/15
+Location 107, 2020/4/15
+Location 107, 2020/5/15
+Location 107, 2020/6/15
+Location 107, 2020/7/15
+Location 107, 2020/8/15
+Location 107, 2020/9/15
+Location 107, 2020/10/15
+Location 107, 2020/11/15
+Location 107, 2020/12/15
+Location 107, 2021/1/15
+Location 107, 2021/2/15
+Location 108, 2019/12/15
+Location 108, 2020/1/15
+Location 108, 2020/2/15
+Location 108, 2020/3/15
+Location 108, 2020/4/15
+Location 108, 2020/5/15
+Location 108, 2020/6/15
+Location 108, 2020/8/15
+Location 108, 2020/9/15
+Location 108, 2020/10/15
+Location 108, 2020/11/15
+Location 108, 2020/12/15
+Location 108, 2021/1/15
+Location 108, 2021/2/15
+Location 11, 2019/12/15
+Location 11, 2020/1/15
+Location 11, 2020/2/15
+Location 11, 2020/3/15
+Location 11, 2020/4/15
+Location 11, 2020/5/15
+Location 11, 2020/6/15
+Location 11, 2020/7/15
+Location 11, 2020/8/15
+Location 11, 2020/10/15
+Location 11, 2020/11/15
+Location 11, 2020/12/15
+Location 11, 2021/1/15
+Location 11, 2021/2/15
+Location 12, 2019/12/15
+Location 12, 2020/1/15
+Location 12, 2020/2/15
+Location 12, 2020/3/15
+Location 12, 2020/4/15
+Location 12, 2020/5/15
+Location 12, 2020/6/15
+Location 12, 2020/7/15
+Location 12, 2020/8/15
+Location 12, 2020/10/15
+Location 12, 2020/11/15
+Location 12, 2020/12/15
+Location 12, 2021/1/15
+Location 12, 2021/2/15
+Location 13, 2019/12/15
+Location 13, 2020/1/15
+Location 13, 2020/2/15
+Location 13, 2020/3/15
+Location 13, 2020/4/15
+Location 13, 2020/5/15
+Location 13, 2020/6/15
+Location 13, 2020/7/15
+Location 13, 2020/8/15
+Location 13, 2020/10/15
+Location 13, 2020/11/15
+Location 13, 2020/12/15
+Location 13, 2021/2/15
+Location 15, 2019/12/15
+Location 15, 2020/1/15
+Location 15, 2020/2/15
+Location 15, 2020/3/15
+Location 15, 2020/4/15
+Location 15, 2020/5/15
+Location 15, 2020/6/15
+Location 15, 2020/7/15
+Location 15, 2020/8/15
+Location 15, 2020/9/15
+Location 15, 2020/10/15
+Location 15, 2020/12/15
+Location 15, 2021/1/15
+Location 15, 2021/2/15
+Location 16, 2019/12/15
+Location 16, 2020/1/15
+Location 16, 2020/2/15
+Location 16, 2020/3/15
+Location 16, 2020/4/15
+Location 16, 2020/5/15
+Location 16, 2020/6/15
+Location 16, 2020/7/15
+Location 16, 2020/8/15
+Location 16, 2020/10/15
+Location 16, 2020/11/15
+Location 16, 2020/12/15
+Location 16, 2021/1/15
+Location 16, 2021/2/15
+Location 17, 2019/12/15
+Location 17, 2020/1/15
+Location 17, 2020/2/15
+Location 17, 2020/3/15
+Location 17, 2020/4/15
+Location 17, 2020/5/15
+Location 17, 2020/6/15
+Location 17, 2020/7/15
+Location 17, 2020/8/15
+Location 17, 2020/10/15
+Location 17, 2020/11/15
+Location 17, 2020/12/15
+Location 17, 2021/1/15
+Location 17, 2021/2/15
+Location 18, 2019/12/15
+Location 18, 2020/1/15
+Location 18, 2020/2/15
+Location 18, 2020/3/15
+Location 18, 2020/4/15
+Location 18, 2020/5/15
+Location 18, 2020/6/15
+Location 18, 2020/7/15
+Location 18, 2020/8/15
+Location 18, 2020/10/15
+Location 18, 2020/11/15
+Location 18, 2020/12/15
+Location 18, 2021/1/15
+Location 18, 2021/2/15
+Location 19, 2019/12/15
+Location 19, 2020/1/15
+Location 19, 2020/2/15
+Location 19, 2020/3/15
+Location 19, 2020/4/15
+Location 19, 2020/5/15
+Location 19, 2020/6/15
+Location 19, 2020/7/15
+Location 19, 2020/8/15
+Location 19, 2020/10/15
+Location 19, 2020/11/15
+Location 19, 2020/12/15
+Location 19, 2021/1/15
+Location 19, 2021/2/15
+Location 20, 2019/12/15
+Location 20, 2020/2/15
+Location 20, 2020/3/15
+Location 20, 2020/4/15
+Location 20, 2020/5/15
+Location 20, 2020/8/15
+Location 20, 2020/9/15
+Location 20, 2020/10/15
+Location 20, 2020/11/15
+Location 20, 2020/12/15
+Location 20, 2021/1/15
+Location 20, 2021/2/15
+Location 23, 2019/12/15
+Location 23, 2020/2/15
+Location 23, 2020/3/15
+Location 23, 2020/4/15
+Location 23, 2020/5/15
+Location 23, 2020/6/15
+Location 23, 2020/7/15
+Location 23, 2020/8/15
+Location 23, 2020/9/15
+Location 23, 2020/10/15
+Location 23, 2020/11/15
+Location 23, 2020/12/15
+Location 23, 2021/1/15
+Location 23, 2021/2/15
+Location 24, 2019/12/15
+Location 24, 2020/1/15
+Location 24, 2020/2/15
+Location 24, 2020/3/15
+Location 24, 2020/4/15
+Location 24, 2020/5/15
+Location 24, 2020/6/15
+Location 24, 2020/7/15
+Location 24, 2020/8/15
+Location 24, 2020/9/15
+Location 24, 2020/10/15
+Location 28, 2019/12/15
+Location 28, 2020/1/15
+Location 28, 2020/2/15
+Location 28, 2020/3/15
+Location 28, 2020/4/15
+Location 28, 2020/5/15
+Location 28, 2020/6/15
+Location 28, 2020/7/15
+Location 28, 2020/8/15
+Location 28, 2020/12/15
+Location 28, 2021/1/15
+Location 28, 2021/2/15
+Location 3, 2019/12/15
+Location 3, 2020/1/15
+Location 3, 2020/2/15
+Location 3, 2020/3/15
+Location 3, 2020/4/15
+Location 3, 2020/5/15
+Location 3, 2020/6/15
+Location 3, 2020/7/15
+Location 3, 2020/8/15
+Location 3, 2020/9/15
+Location 3, 2020/10/15
+Location 3, 2020/12/15
+Location 3, 2021/1/15
+Location 3, 2021/2/15
+Location 31, 2019/12/15
+Location 31, 2020/1/15
+Location 31, 2020/2/15
+Location 31, 2020/4/15
+Location 31, 2020/5/15
+Location 31, 2020/6/15
+Location 31, 2020/7/15
+Location 31, 2020/8/15
+Location 31, 2020/9/15
+Location 31, 2020/10/15
+Location 31, 2020/11/15
+Location 31, 2020/12/15
+Location 31, 2021/1/15
+Location 31, 2021/2/15
+Location 32, 2019/12/15
+Location 32, 2020/1/15
+Location 32, 2020/2/15
+Location 32, 2020/3/15
+Location 32, 2020/4/15
+Location 32, 2020/5/15
+Location 32, 2020/7/15
+Location 32, 2020/8/15
+Location 32, 2020/10/15
+Location 32, 2020/11/15
+Location 32, 2020/12/15
+Location 32, 2021/2/15
+Location 35, 2019/12/15
+Location 35, 2020/4/15
+Location 35, 2020/5/15
+Location 35, 2020/6/15
+Location 35, 2020/7/15
+Location 35, 2020/8/15
+Location 35, 2020/9/15
+Location 35, 2020/10/15
+Location 35, 2020/11/15
+Location 35, 2020/12/15
+Location 35, 2021/1/15
+Location 35, 2021/2/15
+Location 38, 2019/12/15
+Location 38, 2020/1/15
+Location 38, 2020/2/15
+Location 38, 2020/3/15
+Location 38, 2020/4/15
+Location 38, 2020/6/15
+Location 38, 2020/7/15
+Location 38, 2020/8/15
+Location 38, 2020/9/15
+Location 38, 2020/10/15
+Location 38, 2020/11/15
+Location 38, 2020/12/15
+Location 4, 2019/12/15
+Location 4, 2020/1/15
+Location 4, 2020/2/15
+Location 4, 2020/3/15
+Location 4, 2020/4/15
+Location 4, 2020/5/15
+Location 4, 2020/6/15
+Location 4, 2020/7/15
+Location 4, 2020/8/15
+Location 4, 2020/9/15
+Location 4, 2020/11/15
+Location 4, 2020/12/15
+Location 4, 2021/1/15
+Location 4, 2021/2/15
+Location 41, 2020/3/15
+Location 41, 2020/4/15
+Location 41, 2020/5/15
+Location 41, 2020/6/15
+Location 41, 2020/7/15
+Location 41, 2020/8/15
+Location 41, 2020/9/15
+Location 41, 2020/10/15
+Location 41, 2020/11/15
+Location 41, 2020/12/15
+Location 41, 2021/1/15
+Location 41, 2021/2/15
+Location 44, 2020/2/15
+Location 44, 2020/3/15
+Location 44, 2020/4/15
+Location 44, 2020/5/15
+Location 44, 2020/6/15
+Location 44, 2020/7/15
+Location 44, 2020/8/15
+Location 44, 2020/9/15
+Location 44, 2020/10/15
+Location 44, 2020/11/15
+Location 44, 2020/12/15
+Location 44, 2021/1/15
+Location 44, 2021/2/15
+Location 46, 2019/12/15
+Location 46, 2020/3/15
+Location 46, 2020/4/15
+Location 46, 2020/5/15
+Location 46, 2020/8/15
+Location 46, 2020/9/15
+Location 46, 2020/10/15
+Location 46, 2020/11/15
+Location 46, 2020/12/15
+Location 46, 2021/1/15
+Location 46, 2021/2/15
+Location 5, 2019/12/15
+Location 5, 2020/1/15
+Location 5, 2020/2/15
+Location 5, 2020/3/15
+Location 5, 2020/4/15
+Location 5, 2020/5/15
+Location 5, 2020/6/15
+Location 5, 2020/7/15
+Location 5, 2020/8/15
+Location 5, 2020/9/15
+Location 5, 2020/10/15
+Location 5, 2020/12/15
+Location 5, 2021/1/15
+Location 5, 2021/2/15
+Location 50, 2019/12/15
+Location 50, 2020/1/15
+Location 50, 2020/2/15
+Location 50, 2020/3/15
+Location 50, 2020/4/15
+Location 50, 2020/5/15
+Location 50, 2020/7/15
+Location 50, 2020/10/15
+Location 50, 2020/11/15
+Location 56, 2020/2/15
+Location 56, 2020/3/15
+Location 56, 2020/4/15
+Location 56, 2020/5/15
+Location 56, 2020/6/15
+Location 56, 2020/7/15
+Location 56, 2020/8/15
+Location 56, 2020/9/15
+Location 56, 2020/10/15
+Location 56, 2020/11/15
+Location 56, 2021/1/15
+Location 56, 2021/2/15
+Location 59, 2019/12/15
+Location 59, 2020/1/15
+Location 59, 2020/2/15
+Location 59, 2020/3/15
+Location 59, 2020/4/15
+Location 59, 2020/5/15
+Location 59, 2020/6/15
+Location 59, 2020/7/15
+Location 59, 2020/8/15
+Location 59, 2020/9/15
+Location 59, 2020/11/15
+Location 59, 2020/12/15
+Location 59, 2021/2/15
+Location 6, 2019/12/15
+Location 6, 2020/1/15
+Location 6, 2020/2/15
+Location 6, 2020/3/15
+Location 6, 2020/4/15
+Location 6, 2020/5/15
+Location 6, 2020/6/15
+Location 6, 2020/7/15
+Location 6, 2020/8/15
+Location 6, 2020/10/15
+Location 6, 2020/11/15
+Location 6, 2020/12/15
+Location 6, 2021/1/15
+Location 6, 2021/2/15
+Location 61, 2019/12/15
+Location 61, 2020/1/15
+Location 61, 2020/2/15
+Location 61, 2020/3/15
+Location 61, 2020/4/15
+Location 61, 2020/5/15
+Location 61, 2020/6/15
+Location 61, 2020/7/15
+Location 61, 2020/9/15
+Location 61, 2020/10/15
+Location 61, 2020/11/15
+Location 61, 2020/12/15
+Location 61, 2021/1/15
+Location 61, 2021/2/15
+Location 62, 2019/12/15
+Location 62, 2020/1/15
+Location 62, 2020/2/15
+Location 62, 2020/3/15
+Location 62, 2020/4/15
+Location 62, 2020/5/15
+Location 62, 2020/6/15
+Location 62, 2020/7/15
+Location 62, 2020/9/15
+Location 62, 2020/10/15
+Location 62, 2020/11/15
+Location 62, 2020/12/15
+Location 62, 2021/1/15
+Location 62, 2021/2/15
+Location 63, 2019/12/15
+Location 63, 2020/1/15
+Location 63, 2020/2/15
+Location 63, 2020/3/15
+Location 63, 2020/4/15
+Location 63, 2020/5/15
+Location 63, 2020/6/15
+Location 63, 2020/7/15
+Location 63, 2020/9/15
+Location 63, 2020/10/15
+Location 63, 2020/11/15
+Location 63, 2020/12/15
+Location 63, 2021/1/15
+Location 63, 2021/2/15
+Location 64, 2019/12/15
+Location 64, 2020/1/15
+Location 64, 2020/2/15
+Location 64, 2020/3/15
+Location 64, 2020/4/15
+Location 64, 2020/5/15
+Location 64, 2020/6/15
+Location 64, 2020/7/15
+Location 64, 2020/9/15
+Location 64, 2020/10/15
+Location 64, 2020/11/15
+Location 64, 2020/12/15
+Location 64, 2021/1/15
+Location 64, 2021/2/15
+Location 65, 2019/12/15
+Location 65, 2020/1/15
+Location 65, 2020/2/15
+Location 65, 2020/3/15
+Location 65, 2020/4/15
+Location 65, 2020/5/15
+Location 65, 2020/6/15
+Location 65, 2020/7/15
+Location 65, 2020/8/15
+Location 65, 2020/10/15
+Location 65, 2020/11/15
+Location 65, 2020/12/15
+Location 65, 2021/1/15
+Location 65, 2021/2/15
+Location 66, 2019/12/15
+Location 66, 2020/1/15
+Location 66, 2020/2/15
+Location 66, 2020/3/15
+Location 66, 2020/4/15
+Location 66, 2020/5/15
+Location 66, 2020/6/15
+Location 66, 2020/7/15
+Location 66, 2020/8/15
+Location 66, 2020/9/15
+Location 66, 2020/11/15
+Location 66, 2020/12/15
+Location 66, 2021/1/15
+Location 66, 2021/2/15
+Location 67, 2019/12/15
+Location 67, 2020/1/15
+Location 67, 2020/2/15
+Location 67, 2020/3/15
+Location 67, 2020/4/15
+Location 67, 2020/5/15
+Location 67, 2020/6/15
+Location 67, 2020/7/15
+Location 67, 2020/9/15
+Location 67, 2020/10/15
+Location 67, 2020/11/15
+Location 67, 2020/12/15
+Location 67, 2021/1/15
+Location 67, 2021/2/15
+Location 68, 2019/12/15
+Location 68, 2020/1/15
+Location 68, 2020/2/15
+Location 68, 2020/3/15
+Location 68, 2020/4/15
+Location 68, 2020/5/15
+Location 68, 2020/6/15
+Location 68, 2020/7/15
+Location 68, 2020/8/15
+Location 68, 2020/9/15
+Location 68, 2021/2/15
+Location 7, 2019/12/15
+Location 7, 2020/1/15
+Location 7, 2020/2/15
+Location 7, 2020/3/15
+Location 7, 2020/4/15
+Location 7, 2020/5/15
+Location 7, 2020/6/15
+Location 7, 2020/7/15
+Location 7, 2020/8/15
+Location 7, 2020/10/15
+Location 7, 2020/11/15
+Location 7, 2020/12/15
+Location 7, 2021/1/15
+Location 7, 2021/2/15
+Location 72, 2019/12/15
+Location 72, 2020/1/15
+Location 72, 2020/2/15
+Location 72, 2020/3/15
+Location 72, 2020/4/15
+Location 72, 2020/5/15
+Location 72, 2020/6/15
+Location 72, 2020/7/15
+Location 72, 2020/8/15
+Location 72, 2020/9/15
+Location 72, 2020/11/15
+Location 72, 2020/12/15
+Location 72, 2021/1/15
+Location 72, 2021/2/15
+Location 73, 2019/12/15
+Location 73, 2020/1/15
+Location 73, 2020/2/15
+Location 73, 2020/3/15
+Location 73, 2020/4/15
+Location 73, 2020/5/15
+Location 73, 2020/6/15
+Location 73, 2020/7/15
+Location 73, 2020/8/15
+Location 73, 2020/9/15
+Location 73, 2020/12/15
+Location 73, 2021/1/15
+Location 73, 2021/2/15
+Location 75, 2019/12/15
+Location 75, 2020/1/15
+Location 75, 2020/2/15
+Location 75, 2020/3/15
+Location 75, 2020/4/15
+Location 75, 2020/5/15
+Location 75, 2020/6/15
+Location 75, 2020/7/15
+Location 75, 2020/8/15
+Location 75, 2020/9/15
+Location 75, 2020/11/15
+Location 75, 2021/1/15
+Location 75, 2021/2/15
+Location 77, 2019/12/15
+Location 77, 2020/1/15
+Location 77, 2020/2/15
+Location 77, 2020/3/15
+Location 77, 2020/4/15
+Location 77, 2020/7/15
+Location 77, 2020/8/15
+Location 77, 2020/9/15
+Location 77, 2020/10/15
+Location 77, 2020/11/15
+Location 77, 2021/1/15
+Location 77, 2021/2/15
+Location 8, 2019/12/15
+Location 8, 2020/1/15
+Location 8, 2020/2/15
+Location 8, 2020/3/15
+Location 8, 2020/4/15
+Location 8, 2020/5/15
+Location 8, 2020/6/15
+Location 8, 2020/7/15
+Location 8, 2020/8/15
+Location 8, 2020/10/15
+Location 8, 2020/11/15
+Location 8, 2020/12/15
+Location 8, 2021/1/15
+Location 8, 2021/2/15
+Location 80, 2019/12/15
+Location 80, 2020/1/15
+Location 80, 2020/2/15
+Location 80, 2020/3/15
+Location 80, 2020/4/15
+Location 80, 2020/5/15
+Location 80, 2020/6/15
+Location 80, 2020/7/15
+Location 80, 2020/8/15
+Location 80, 2020/9/15
+Location 80, 2020/10/15
+Location 80, 2020/12/15
+Location 80, 2021/1/15
+Location 80, 2021/2/15
+Location 81, 2019/12/15
+Location 81, 2020/1/15
+Location 81, 2020/2/15
+Location 81, 2020/3/15
+Location 81, 2020/4/15
+Location 81, 2020/7/15
+Location 81, 2020/9/15
+Location 81, 2020/10/15
+Location 81, 2020/11/15
+Location 81, 2020/12/15
+Location 81, 2021/1/15
+Location 81, 2021/2/15
+Location 84, 2019/12/15
+Location 84, 2020/1/15
+Location 84, 2020/2/15
+Location 84, 2020/6/15
+Location 84, 2020/7/15
+Location 84, 2020/9/15
+Location 84, 2020/10/15
+Location 84, 2020/11/15
+Location 84, 2020/12/15
+Location 84, 2021/1/15
+Location 84, 2021/2/15
+Location 88, 2019/12/15
+Location 88, 2020/1/15
+Location 88, 2020/2/15
+Location 88, 2020/3/15
+Location 88, 2020/4/15
+Location 88, 2020/6/15
+Location 88, 2020/7/15
+Location 88, 2020/9/15
+Location 88, 2020/10/15
+Location 88, 2020/11/15
+Location 88, 2020/12/15
+Location 88, 2021/1/15
+Location 88, 2021/2/15
+Location 9, 2019/12/15
+Location 9, 2020/1/15
+Location 9, 2020/2/15
+Location 9, 2020/3/15
+Location 9, 2020/4/15
+Location 9, 2020/5/15
+Location 9, 2020/6/15
+Location 9, 2020/7/15
+Location 9, 2020/8/15
+Location 9, 2020/9/15
+Location 9, 2020/10/15
+Location 9, 2020/12/15
+Location 9, 2021/1/15
+Location 9, 2021/2/15
+Location 90, 2019/12/15
+Location 90, 2020/1/15
+Location 90, 2020/2/15
+Location 90, 2020/3/15
+Location 90, 2020/4/15
+Location 90, 2020/5/15
+Location 90, 2020/6/15
+Location 90, 2020/7/15
+Location 90, 2020/8/15
+Location 90, 2020/9/15
+Location 90, 2020/10/15
+Location 90, 2020/11/15
+Location 90, 2021/1/15
+Location 90, 2021/2/15
+Location 91, 2019/12/15
+Location 91, 2020/1/15
+Location 91, 2020/2/15
+Location 91, 2020/3/15
+Location 91, 2020/4/15
+Location 91, 2020/5/15
+Location 91, 2020/6/15
+Location 91, 2020/7/15
+Location 91, 2020/8/15
+Location 91, 2020/9/15
+Location 91, 2021/1/15
+Location 91, 2021/2/15
+Location 94, 2019/12/15
+Location 94, 2020/1/15
+Location 94, 2020/2/15
+Location 94, 2020/3/15
+Location 94, 2020/4/15
+Location 94, 2020/5/15
+Location 94, 2020/6/15
+Location 94, 2020/7/15
+Location 94, 2020/8/15
+Location 94, 2020/9/15
+Location 94, 2020/10/15
+Location 94, 2021/1/15
+Location 94, 2021/2/15
+Location 96, 2019/12/15
+Location 96, 2020/1/15
+Location 96, 2020/2/15
+Location 96, 2020/3/15
+Location 96, 2020/4/15
+Location 96, 2020/5/15
+Location 96, 2020/6/15
+Location 96, 2020/7/15
+Location 96, 2020/8/15
+Location 96, 2020/9/15
+Location 96, 2020/12/15
+Location 96, 2021/1/15
+Location 96, 2021/2/15
+Location 98, 2019/12/15
+Location 98, 2020/1/15
+Location 98, 2020/2/15
+Location 98, 2020/3/15
+Location 98, 2020/4/15
+Location 98, 2020/5/15
+Location 98, 2020/6/15
+Location 98, 2020/7/15
+Location 98, 2020/8/15
+Location 98, 2020/9/15
+Location 98, 2020/11/15
+Location 98, 2020/12/15
+Location 98, 2021/1/15
+Location 98, 2021/2/15
+
+Note: The coordinates file contains location IDs with identical coordinates that were combined
+into one location. In the optional output files, combined locations are represented by a single
+location ID as follows:
+-----------------------------------------------------------------------------------------------
+1 : 2
+100 : 101, 99
+102 : 103, 104
+13 : 14
+20 : 21, 22
+24 : 25, 26, 27
+28 : 29, 30
+32 : 33, 34
+35 : 36, 37
+38 : 39, 40
+41 : 42, 43
+44 : 45
+46 : 47, 48, 49
+50 : 51, 52, 53, 54, 55
+56 : 57, 58
+59 : 60
+68 : 69, 70, 71
+73 : 74
+75 : 76
+77 : 78, 79
+81 : 82, 83
+84 : 85, 86, 87
+88 : 89
+91 : 92, 93
+94 : 95
+96 : 97
+_______________________________________________________________________________________________
+
+PARAMETER SETTINGS
+
+Input
+-----
+  Case File        : C:\Users\SEL_Z_Workstation\Cases.cas
+  Population File  : C:\Users\SEL_Z_Workstation\Population.pop
+  Time Precision   : Month
+  Start Time       : 2019/12/1
+  End Time         : 2021/02/28
+  Coordinates File : C:\Users\SEL_Z_Workstation\Coordinates.geo
+  Coordinates      : Latitude/Longitude
+
+Analysis
+--------
+  Type of Analysis        : Retrospective Space-Time
+  Probability Model       : Discrete Poisson
+  Scan for Areas with     : High or Low Rates
+  Time Aggregation Units  : Month
+  Time Aggregation Length : 2
+
+Output
+------
+  Main Results File       : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.txt
+  Cluster File            : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.col.txt
+  Google Maps File        : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.clustermap.html
+  Shapefile (Cluster)     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.clustermap.col.shp
+  Cartesian Graph File    : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.html
+  Cluster File            : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.col.dbf
+  Stratified Cluster File : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.sci.txt
+  Stratified Cluster File : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.sci.dbf
+  Location File           : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.gis.txt
+  Location File           : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.gis.dbf
+  Shapefile (Locations)   : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.gis.shp
+  Risk Estimates File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.rr.txt
+  Risk Estimates File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.rr.dbf
+  Simulated LLRs File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.llr.txt
+  Simulated LLRs File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.cluster.llr.dbf
+  Temporal Graph File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.temporal.html
+
+Data Checking
+-------------
+  Temporal Data Check     : Check to ensure that all cases and controls are within the specified temporal study period.
+  Geographical Data Check : Check to ensure that all observations (cases, controls and populations) are within the specified geographical area.
+
+Spatial Neighbors
+-----------------
+  Use Non-Euclidean Neighbors file : No
+  Use Meta Locations File          : No
+  Multiple Coordinates Type        : Allow only one set of coordinates per location ID.
+
+Locations Network
+-----------------
+  Use Locations Network File : No
+  Locations Network File     : 
+  Locations Network Purpose  : Network Definition
+
+Line List
+---------
+  Case file includes line list data : No
+  Case file includes header row     : No
+  Events Cache File                 : 
+
+Spatial Window
+--------------
+  Maximum Spatial Cluster Size     : 8 percent of population at risk
+  Include Purely Temporal Clusters : No
+  Window Shape                     : Circular
+
+Temporal Window
+---------------
+  Minimum Temporal Cluster Size   : 1 Month
+  Maximum Temporal Cluster Size   : 50 percent of study period
+  Include Purely Spatial Clusters : No
+
+Cluster Restrictions
+--------------------
+  Minimum Cases in Cluster for High Rates : 2
+  Restrict High Rate Clusters             : No
+  Restrict Low Rate Clusters              : No
+
+Space And Time Adjustments
+--------------------------
+  Temporal Adjustment                     : None
+  Adjust for Weekly Trends, Nonparametric : No
+  Spatial Adjustment                      : None
+  Adjust for known relative risks         : No
+
+Inference
+---------
+  P-Value Reporting                  : Standard Monte Carlo
+  Report Gumbel Based P-Values       : No
+  Number of Replications             : 999
+  Adjusting for More Likely Clusters : No
+
+Cluster Drilldown
+-----------------
+  Standard Drilldown on Detected Clusters  : No
+  Bernoulli Drilldown on Detected Clusters : No
+
+Spatial Output
+--------------
+  Automatically Launch Map                  : Yes
+  Report Hierarchical Clusters              : Yes
+  Criteria for Reporting Secondary Clusters : No Geographical Overlap
+  Restrict Reporting to Smaller Clusters    : No
+
+Temporal Graphs
+---------------
+  Produce Temporal Graphs : Yes
+  Cluster Graphing        : All significant clusters, one graph for each, with p-value less than 0.05
+  Temporal Graph File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 1_Satscan\2 month aggregation\8\8.temporal.html
+
+Other Output
+------------
+  Cluster Significant by P-value Cutoff : Yes
+  P-value Cutoff Value:                 : 0.05
+  Report Critical Values                : Yes
+  Report Monte Carlo Rank               : Yes
+  Print ASCII Column Headers            : Yes
+
+Alerts
+------
+  Send Summary of Analysis Results by Email : No
+
+Run Options
+-----------
+  Processor Usage   : All Available Processors
+  Suppress Warnings : No
+  Logging Analysis  : No
+_______________________________________________________________________________________________
+
+Program completed  : Wed Feb 18 10:10:42 2026
+Total Running Time : 3 seconds
+Processor Usage    : 20 processors

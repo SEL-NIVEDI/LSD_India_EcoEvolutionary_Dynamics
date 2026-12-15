@@ -1,0 +1,231 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"> 
+ <html lang="en"> 
+     <head> 
+         <title>Cartesian Coordinates Map</title> 
+         <meta http-equiv="content-type" content="text/html; charset=utf-8"> 
+         <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet"> 
+         <style type="text/css"> 
+         body {background-color: #f0f8ff;}
+         #chartContainer{ overflow: hidden; }
+         .chart-options{ display:none; }
+         .chart-options{ padding:10px 0 10px 0; background-color:#e6eef2; border:1px solid silver; }
+         .options-row{ margin:0 10px 10px 10px }
+         .options-row>label:first-child, .options-row detail{ color:#13369f; font-weight:bold; }
+         .options-row input[type='radio']{ margin:5px }
+         p.help-block{ font-size:11px; color:#666; font-style:oblique; margin-top:0; }
+         .main-content{ margin: 5px; }
+         .options-row label{ font-weight: normal; }
+         input[type=checkbox]{ margin-right:5px; }
+         label.option-section{ border-bottom: solid 1px #e6e9eb; width: 100 % ; }
+         .chart-column{ padding-top: 20px; padding-bottom: 30px; border-left: 1px solid #ddd; }
+         .print-section a{ padding-right: 20px; text-decoration: none; }
+         .cluster-selection{ border-bottom: dashed 1px #e6e9eb; }
+         .cluster-selection label{ white-space: nowrap; color: #313030; }
+         #id_display_count { margin:10px; }
+         fieldset { margin-top: 10px; }
+         @media print{ title, #banner,.chart-options-section{ display: none; } #chartContainer{ margin: 20px; }.chart-column{ border-left: 0; } }
+         </style> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/jquery/jquery-1.12.4/jquery-1.12.4.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/jQuery.resizeEnd.js'></script> 
+         <script type="text/javascript"> 
+             jQuery.noConflict(); 
+         </script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/mootools-1.6.0/MooTools-Core-1.6.0.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/clusterchart-1.2.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/mootools-1.6.0/MooTools-More-1.6.0.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/FileSaver-2014-06-24.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/Blob-2014-07-24.js'></script> 
+         <script type='text/javascript' src='https://www.satscan.org/javascript/clustercharts/canvas-toBlob-2016-05-26.js'></script> 
+         <script type='text/javascript' src='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js'></script> 
+         <script type='text/javascript'> 
+          var clusters = [ 
+             { id: 1, significant : true, highrate : true, hierarchical : true, gini : false, ellipse : false, x : 78.160000, y : 20.080000, z : 1.296534, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#F13C3F', pointscolor : '#FF1A1A', tip : '<div style="text-decoration:underline; ">Cluster 1</div>Time frame : 2020/7/1 to 2020/10/31<br>Population : 249831<br>Number of cases : 343649<br>Expected cases : 25907.23<br>Observed / expected : 13.26<br>Relative risk : 46.91<br>P-value : 0.001<br>', edges : [], points : [[78.160000, 20.080000],[79.440000, 20.120000],[77.050000, 20.750000]] },
+{ id: 2, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 75.480000, y : 17.790000, z : 0.000000, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 2</div>Time frame : 2020/9/1 to 2021/2/28<br>Population : 249189<br>Number of cases : 1297<br>Expected cases : 36169.97<br>Observed / expected : 0.036<br>Relative risk : 0.033<br>P-value : 0.001<br>', edges : [], points : [[75.480000, 17.790000]] },
+{ id: 3, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 74.070000, y : 18.570000, z : 0.000000, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 3</div>Time frame : 2020/9/1 to 2021/2/28<br>Population : 229732<br>Number of cases : 1356<br>Expected cases : 33345.79<br>Observed / expected : 0.041<br>Relative risk : 0.038<br>P-value : 0.001<br>', edges : [], points : [[74.070000, 18.570000]] },
+{ id: 4, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 72.200000, y : 22.710000, z : 3.082110, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 4</div>Time frame : 2020/9/1 to 2021/2/28<br>Population : 189298<br>Number of cases : 140<br>Expected cases : 27476.72<br>Observed / expected : 0.0051<br>Relative risk : 0.0048<br>P-value : 0.001<br>', edges : [], points : [[72.200000, 22.710000],[72.790000, 22.450000],[71.250000, 21.420000],[74.070000, 20.260000]] },
+{ id: 5, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 74.820000, y : 16.120000, z : 0.991262, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 5</div>Time frame : 2020/7/1 to 2020/12/31<br>Population : 208079<br>Number of cases : 888<br>Expected cases : 30202.92<br>Observed / expected : 0.029<br>Relative risk : 0.028<br>P-value : 0.001<br>', edges : [], points : [[74.820000, 16.120000],[73.980000, 15.550000],[74.770000, 17.110000]] },
+{ id: 6, significant : true, highrate : true, hierarchical : true, gini : false, ellipse : false, x : 80.360000, y : 21.880000, z : 1.450138, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#F13C3F', pointscolor : '#FF1A1A', tip : '<div style="text-decoration:underline; ">Cluster 6</div>Time frame : 2020/7/1 to 2020/8/31<br>Population : 196788<br>Number of cases : 54260<br>Expected cases : 21370.08<br>Observed / expected : 2.54<br>Relative risk : 2.74<br>P-value : 0.001<br>', edges : [], points : [[80.360000, 21.880000],[79.690000, 22.320000],[80.510000, 22.640000],[79.090000, 21.180000]] },
+{ id: 7, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 78.220000, y : 13.140000, z : 2.601115, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 7</div>Time frame : 2020/5/1 to 2020/10/31<br>Population : 245930<br>Number of cases : 56<br>Expected cases : 17893.46<br>Observed / expected : 0.0031<br>Relative risk : 0.0030<br>P-value : 0.001<br>', edges : [], points : [[78.220000, 13.140000],[79.170000, 12.430000],[79.300000, 11.970000],[79.950000, 12.700000],[77.410000, 11.520000],[76.520000, 14.170000],[76.100000, 11.710000],[75.950000, 14.410000]] },
+{ id: 8, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 77.230000, y : 17.950000, z : 1.676305, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 8</div>Time frame : 2020/3/1 to 2020/8/31<br>Population : 221600<br>Number of cases : 967<br>Expected cases : 16212.17<br>Observed / expected : 0.060<br>Relative risk : 0.058<br>P-value : 0.001<br>', edges : [], points : [[77.230000, 17.950000],[76.870000, 17.260000],[76.910000, 16.630000],[75.870000, 18.930000]] },
+{ id: 9, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 75.270000, y : 20.020000, z : 0.000000, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 9</div>Time frame : 2020/9/1 to 2021/2/28<br>Population : 84678<br>Number of cases : 56<br>Expected cases : 12291.08<br>Observed / expected : 0.0046<br>Relative risk : 0.0044<br>P-value : 0.001<br>', edges : [], points : [[75.270000, 20.020000]] },
+{ id: 10, significant : true, highrate : false, hierarchical : true, gini : false, ellipse : false, x : 76.450000, y : 9.420000, z : 2.151279, semimajor : 0.000000, angle : 0.00, shape : 0.00, color : '#5F8EBD', pointscolor : '#1AC6FF', tip : '<div style="text-decoration:underline; ">Cluster 10</div>Time frame : 2020/9/1 to 2021/2/28<br>Population : 242602<br>Number of cases : 371<br>Expected cases : 13263.01<br>Observed / expected : 0.028<br>Relative risk : 0.027<br>P-value : 0.001<br>', edges : [], points : [[76.450000, 9.420000],[76.650000, 9.640000],[76.930000, 9.280000],[76.870000, 8.960000],[76.470000, 10.060000],[77.030000, 9.880000],[77.020000, 8.610000],[76.320000, 10.470000],[76.560000, 10.790000],[76.160000, 11.130000],[75.830000, 11.480000]] } 
+             ]; 
+             var chart = null; 
+             var parameters = {scanrate:3/*high=1,low=2,highorlow=3*/,giniscan:false};
+             var cluster_region = {zmin:0,zmax:1,xsteps:19,ysteps:20,bubbleSize:8,xmin:66.000000,xmax:84.000000,ymin:7.000000,ymax:27.000000}; 
+             var cluster_region_points = [[75.420000, 14.740000],[76.890000, 16.090000],[74.880000, 13.470000],[74.620000, 14.790000],[75.530000, 12.000000],[75.150000, 12.460000],[77.870000, 21.880000],[79.980000, 23.230000],[79.090000, 22.930000],[81.590000, 24.760000],[74.680000, 19.200000],[77.570000, 21.190000],[76.410000, 20.510000],[80.240000, 19.780000],[75.950000, 16.790000],[73.460000, 17.270000],[74.170000, 17.670000]]; 
+             var entire_region = {zmin:0,zmax:1,xsteps:20,ysteps:20,bubbleSize:8,xmin:64.000000,xmax:86.000000,ymin:7.000000,ymax:29.000000}; 
+             var entire_region_points = [[75.420000, 14.740000],[76.890000, 16.090000],[74.880000, 13.470000],[74.620000, 14.790000],[75.530000, 12.000000],[75.150000, 12.460000],[76.940000, 28.370000],[77.870000, 21.880000],[79.980000, 23.230000],[79.090000, 22.930000],[81.590000, 24.760000],[74.680000, 19.200000],[77.570000, 21.190000],[76.410000, 20.510000],[80.240000, 19.780000],[75.950000, 16.790000],[73.460000, 17.270000],[74.170000, 17.670000]]; 
+             var display_stats = {};
+ 			function inViewport(el) {
+                 var elH = jQuery(el).outerHeight(), H = jQuery(window).height(), r = jQuery(el)[0].getBoundingClientRect(), t = r.top, b = r.bottom;
+                 return Math.max(0, t > 0 ? Math.min(elH, H - t) : (b < H ? b : H));
+             }
+             function showGraph() { 
+                var region = jQuery('#id_zoom_cluster_region').is(':checked') ? jQuery.extend({}, cluster_region) : jQuery.extend({}, entire_region); 
+                var row = jQuery('.row'); 
+                var options_div = jQuery('.chart-options-section'); 
+                var dimension;
+                if (jQuery('#id_fit_graph_viewport').is(':checked'))
+                   dimension = Math.max(jQuery(window).height() - jQuery('#id_banner').height(), inViewport('.row')) - 50;
+                else
+                  dimension = Math.max(jQuery(row).width() - jQuery(options_div).width() - 100, jQuery(options_div).width() - 50);
+                jQuery('.chart-column').html("<div id = 'chartContainer' name = 'chartContainer' style = 'margin-left: 20px;'></div>"); 
+                chart = new Chart.Bubble('chartContainer', {zmin:region.zmin,zmax:region.zmax,xsteps:region.xsteps,ysteps:region.ysteps,bubbleSize:region.bubbleSize,xmin:region.xmin,xmax:region.xmax,ymin:region.ymin,ymax:region.ymax,width:dimension,height:dimension,
+                                         title: jQuery('.title-setter').val() || 'Cartesian Coordinates Map',
+                                         points_mouseoveronly: false, 
+                                         x_sinusoidal_factor: 0.956560, 
+                                         showGrid:document.getElementById('id_show_grid_lines').checked, 
+                                         showAxes:document.getElementById('id_show_axes').checked});  
+                 display_stats = {displayed_clusters: 0, displayed_cluster_points: 0, displayed_points: 0};
+                 jQuery.each(clusters, function(i, c) { 
+                     var add = true;
+                     if (parameters.scanrate == 3) {
+                         if (jQuery('#id_view_high').is(':checked')) add &= (c.highrate == true);
+                         if (jQuery('#id_view_low').is(':checked')) add &= (c.highrate == false);
+                     }
+                     if (jQuery('#id_hierarchical').is(':checked') && jQuery('#id_gini').is(':checked')) add &= (c.hierarchical == true && c.gini == true);
+                     else if (jQuery('#id_hierarchical').is(':checked')) add &= (c.hierarchical == true);
+                     else if (jQuery('#id_gini').is(':checked')) add &= (c.gini == true);
+                     else add &= true;
+                     if (jQuery('#id_view_significant').is(':checked')) add &= (c.significant == true);
+                     if (add && jQuery('#id_cluster_circles').is(':checked')) {
+                         if (c.ellipse)
+                             chart.addEllipticBubble(c.id, c.x, c.y, c.z, c.semimajor, c.angle, c.shape, c.color, c.tip);
+                         else
+                             chart.addBubble(c.id, c.x, c.y, c.z, c.color, c.tip, c.edges);
+                         display_stats.displayed_clusters++;
+                     }
+                     if (add && jQuery('#id_cluster_locations').is(':checked')) {
+                         chart.addPoints(c.id, c.points, c.pointscolor);
+                         display_stats.displayed_cluster_points += c.points.length;
+                         display_stats.displayed_points += c.points.length;
+                     } else if (jQuery('#id_show_location_points').is(':checked')) {
+                         chart.addPoints(0, c.points, '#00001a');
+                         display_stats.displayed_points += c.points.length;
+                     }
+                 });
+                 if (jQuery('#id_show_location_points').is(':checked')) {
+                     if (jQuery('#id_zoom_cluster_region').is(':checked')) {
+                         chart.addPoints(0, cluster_region_points, '#00001a'); 
+                         display_stats.displayed_points += cluster_region_points.length; 
+                     } else {
+                         chart.addPoints(0, entire_region_points, '#00001a');
+                         display_stats.displayed_points += entire_region_points.length;
+                     }
+                 }
+                jQuery('#id_cluster_count').html(display_stats.displayed_clusters); 
+                jQuery('#id_cluster_point_count').html(display_stats.displayed_cluster_points); 
+                jQuery('#id_point_count').html(display_stats.displayed_points); 
+                chart.drawLabels(); 
+                chart.redraw(); 
+             } 
+             window.addEvent('domready', function(){ 
+                try { 
+                     if ( clusters.every(function(c) { return c.significant == false; }))
+                         jQuery('#id_view_all').prop('checked', true);
+                     //if ( clusters.every(function(c) { return c.hierarchical == false; }))
+                     //    jQuery('#id_hierarchical').prop('checked', false);
+                     //if (clusters.every(function(c) { return c.gini == false; }))
+                     //    jQuery('#id_gini').prop('checked', false);
+                     jQuery('#id_rates_option').toggle(parameters.scanrate == 3);
+                     jQuery('#id_secondary_clusters_option').toggle(parameters.giniscan);
+                     showGraph();
+                     jQuery('.options-row :input').on('click', function(){ showGraph(); });
+                     jQuery('.title-setter').keyup(function() { showGraph(); });
+                     jQuery(window).resizeend(function() { showGraph(); });
+                     jQuery('#print_png').on('click', function(){
+                         var filename = chart.options.title || 'cluster-graph';
+                         chart.canvas.toBlob(function(blob) {
+                             saveAs(blob, filename + '.png');
+                         });
+                         return false;
+                     });
+                } catch (error) { 
+ 				   jQuery('#load_error').html('There was a problem loading the graph. Please <a href="mailto:techsupport@satscan.org?Subject=Graph%20Error" target="_top">email</a> technical support and attach the file:<br/>' + window.location.href.replace('file:///', '').replace(/%20/g, ' ') ).show(); 
+              	   throw( error ); 
+                 } 
+             }); 
+         </script> 
+     </head> 
+     <body style="margin:0;background-color: #fff;"> 
+         <table id="id_banner" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#F8FAFA" style="border-bottom: 3px double navy;"> 
+         <tbody><tr> 
+         <td width="120" align="center" bgcolor="#DBD7DB"><img src="https://www.satscan.org/images/swe2.jpg" alt="&Ouml;stersund map" title="&Ouml;stersund map" width="120" height="115" hspace="1" border="0"></td> 
+         <td align="right" bgcolor="#D4DCE5"><img src="https://www.satscan.org/images/satscan_title2.jpg" alt="SaTScan&#0153; - Software for the spatial, temporal, and space-time scan statistics" title="SaTScan&#0153; - Software for the spatial, temporal, and space-time scan statistics" width="470" height="115"></td> 
+         <td width="25%" bgcolor="#F8FAFA" align="right"><img src="https://www.satscan.org/images/nyc2.jpg" alt="New York City map" title="New York City map" width="112" height="115" hspace="1" border="0" align="middle"></td> 
+         </tr></tbody></table> 
+ 		<div id="load_error" style="color:#101010; text-align: center;font-size: 1.2em; padding: 20px;background-color: #ece1e1; border: 1px solid #e49595; display:none;"></div> 
+     <div class="container-fluid main-content"> 
+         <div class="row"> 
+             <div class="col-md-3 chart-options-section"> 
+                 <fieldset> 
+                 <div class="options-row"> 
+                     <label class="option-section" for="title_obs">Title</label> 
+                     <div>
+                         <input type="text" style="width:95%;padding:1px;" class="title-setter" id="title_obs" value="Cartesian Coordinates Map"> 
+                         <p class="help-block">Title can be changed by editing this text.</p> 
+                     </div> 
+                 </div> 
+                 <div class="options-row"> 
+                     <label class="option-section" for="title_obs">Print</label> 
+                     <div class="print-section"> 
+                         <a href="#" onclick="javascript:window.print();return false;"><span class="glyphicon glyphicon-print" aria-hidden="true"></span> Print</a> 
+                         <a href="#" id="print_png"><span class="glyphicon glyphicon-picture" aria-hidden = "true"></span> Save Image</a> 
+                     </div> 
+                 </div> 
+                 <div class="options-row"> 
+                     <div id="id_significance_option">
+                         <label><input type="radio" name="view_significance" id="id_view_significant" value="entire" checked=checked />Significant clusters</label>
+                         <label><input type="radio" name="view_significance" id="id_view_all" value="cluster" />All clusters</label>
+                         <p class="help-block">Toggle display between significant and all clusters.</p>
+                     </div>
+                     <div id="id_rates_option"> 
+                         <label><input type="radio" name="view_rate" id="id_view_highlow" value="entire" checked=checked />High and low clusters</label>
+                         <label><input type="radio" name="view_rate" id="id_view_high" value="cluster"/>High only</label>
+                         <label><input type="radio" name="view_rate" id="id_view_low" value="cluster"/>Low only</label>
+                         <p class="help-block">Toggle display of clusters for scan rate.</p>
+                     </div> 
+                     <div id="id_secondary_clusters_option"> 
+                         <div>Secondary Clusters:</div>
+                         <label style="margin-left:15px;"><input type="checkbox" id="id_hierarchical" value="secondary" />Hierarchical</label>
+                         <label style="margin-left:15px;"><input type="checkbox" id="id_gini" value="secondary" />Gini</label>
+                         <p class="help-block">Display options for secondary clusters.</p>
+                     </div> 
+                     <div>Show clusters using:</div>
+                     <label style="margin-left:15px;"><input type="checkbox" id="id_cluster_circles" value="cluster" checked=checked />Circles / Ellipses</label>
+                     <label style="margin-left:15px;"><input type="checkbox" id="id_cluster_locations" value="cluster" />Locations</label>
+                     <p class="help-block">Display options for clusters.</p>
+                     <div id="id_zoom_cluster_option" style="display:block;">
+                     <label><input type="checkbox" id="id_zoom_cluster_region"/>Zoom in on cluster region</label>
+                     <p class="help-block">Focus grid region on reported clusters.</p>
+                     </div>
+                     <label><input type="checkbox" id="id_show_grid_lines" checked=checked />Show grid lines</label>
+                     <p class="help-block">Toggle display of graph grid lines.</p>
+                     <label><input type="checkbox" id="id_show_axes" checked=checked />Show x and y axes</label>
+                     <p class="help-block">Toggle display of graph x / y axes.</p>
+                     <label><input type="checkbox" id="id_show_location_points" checked=checked />Show all location points</label>
+                     <p class="help-block">Toggle display of location points.</p>
+                     <label><input type="checkbox" id="id_fit_graph_viewport" />Fit graph to viewport</label>
+                     <p class="help-block">Attempts to keep entire graph in view.</p>
+                 </div> 
+                 <div id="id_display_count">
+                     <fieldset>
+                             <legend style="font-size:14px; margin-bottom:0;">Display Data:</legend>
+                             <div><span id="id_cluster_count"></span> Clusters</div>
+                             <div><span id="id_cluster_point_count"></span> Cluster Locations</div>
+                             <div><span id="id_point_count"></span> Total Locations</div> 
+                     </fieldset>
+                 </div>
+                 </fieldset> 
+                 <div style="font-style:italic; font-size:smaller;">Generated with SaTScan v10.1.2</div>
+             </div> 
+             <div class="col-md-9 chart-column"> 
+                 <div id='chartContainer' name='chartContainer'></div> 
+             </div> 
+         </div> 
+      </div> 
+      </body> 
+ </html> 
+
+
