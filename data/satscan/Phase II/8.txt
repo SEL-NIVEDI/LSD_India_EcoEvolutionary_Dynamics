@@ -303,12 +303,12 @@ PARAMETER SETTINGS
 
 Input
 -----
-  Case File        : C:\Users\SEL_Z_Workstation\Cases.cas
-  Population File  : C:\Users\SEL_Z_Workstation\Population.pop
+  Case File        : <local_input_dir>/Cases.cas
+  Population File  : <local_input_dir>/Population.pop
   Time Precision   : Month
   Start Time       : 2021/7/1
   End Time         : 2021/11/30
-  Coordinates File : C:\Users\SEL_Z_Workstation\Coordinates.geo
+  Coordinates File : <local_input_dir>/Coordinates.geo
   Coordinates      : Latitude/Longitude
 
 Analysis
@@ -321,22 +321,22 @@ Analysis
 
 Output
 ------
-  Main Results File       : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.txt
-  Cluster File            : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.col.txt
-  Google Maps File        : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.clustermap.html
-  Shapefile (Cluster)     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.clustermap.col.shp
-  Cartesian Graph File    : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.html
-  Cluster File            : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.col.dbf
-  Stratified Cluster File : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.sci.txt
-  Stratified Cluster File : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.sci.dbf
-  Location File           : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.gis.txt
-  Location File           : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.gis.dbf
-  Shapefile (Locations)   : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.gis.shp
-  Risk Estimates File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.rr.txt
-  Risk Estimates File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.rr.dbf
-  Simulated LLRs File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.llr.txt
-  Simulated LLRs File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.cluster.llr.dbf
-  Temporal Graph File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.temporal.html
+  Main Results File       : <satscan_output_dir>/8.txt
+  Cluster File            : <satscan_output_dir>/8.col.txt
+  Google Maps File        : <satscan_output_dir>/8.clustermap.html
+  Shapefile (Cluster)     : <satscan_output_dir>/8.clustermap.col.shp
+  Cartesian Graph File    : <satscan_output_dir>/8.cluster.html
+  Cluster File            : <satscan_output_dir>/8.cluster.col.dbf
+  Stratified Cluster File : <satscan_output_dir>/8.cluster.sci.txt
+  Stratified Cluster File : <satscan_output_dir>/8.cluster.sci.dbf
+  Location File           : <satscan_output_dir>/8.cluster.gis.txt
+  Location File           : <satscan_output_dir>/8.cluster.gis.dbf
+  Shapefile (Locations)   : <satscan_output_dir>/8.cluster.gis.shp
+  Risk Estimates File     : <satscan_output_dir>/8.cluster.rr.txt
+  Risk Estimates File     : <satscan_output_dir>/8.cluster.rr.dbf
+  Simulated LLRs File     : <satscan_output_dir>/8.cluster.llr.txt
+  Simulated LLRs File     : <satscan_output_dir>/8.cluster.llr.dbf
+  Temporal Graph File     : <satscan_output_dir>/8.temporal.html
 
 Data Checking
 -------------
@@ -409,7 +409,7 @@ Temporal Graphs
 ---------------
   Produce Temporal Graphs : Yes
   Cluster Graphing        : All significant clusters, one graph for each, with p-value less than 0.05
-  Temporal Graph File     : D:\Desktop\Dr.K.P.Suresh\Complete analysis\LSD_Overall\1_Phasewise analysis\Satscan results\Phase 2_Satscan\8\8.temporal.html
+  Temporal Graph File     : <satscan_output_dir>/8.temporal.html
 
 Other Output
 ------------

@@ -34,11 +34,10 @@ pars <- sort(c(
   "Soil moisture", "Specific humidity", "Surface Pressure", "Wind speed"
 ))
 
-# Phase-specific year patterns for aggregating monthly gridded layers in data/da/
-phase_year_patterns <- list(
-  "Phase I"   = "^(2019|2020|2021)",
-  "Phase II"  = "^2021",
-  "Phase III" = "^(2022|2023|2024|2025)"
+phase_windows <- list(
+  "Phase I"   = c(as.Date("2019-12-01"), as.Date("2021-02-01")),
+  "Phase II"  = c(as.Date("2021-07-01"), as.Date("2021-11-01")),
+  "Phase III" = c(as.Date("2022-01-01"), as.Date("2025-03-01"))
 )
 
 phases <- c("Phase I", "Phase II", "Phase III")
@@ -50,44 +49,28 @@ for (ph in phases) {
   sub_df <- raw_df %>% filter(Phase == ph)
   
   # ----------------------------------------------------------------------------
-  # A. Phase-wise Gridded Environmental Aggregation from data/da/ (1.Month_avg.R)
+  # A. Phase-wise Gridded Environmental Aggregation from data/da/
   # ----------------------------------------------------------------------------
   da_files <- sort(list.files(path = "data/da", pattern = "\\.csv$", full.names = TRUE, recursive = FALSE))
   if (length(da_files) == length(pars)) {
     base_coords <- fread(da_files[1], header = TRUE, check.names = FALSE, data.table = FALSE)[, 1:7]
     avg_df <- base_coords
-    yr_pat <- phase_year_patterns[[ph]]
-    
-    # Optional DatesMonth.csv lookup if present
-    dates_file <- "data/DatesMonth.csv"
-    dates_df <- if (file.exists(dates_file)) read.csv(dates_file, header = TRUE, check.names = FALSE) else NULL
+    win <- phase_windows[[ph]]
     
     for (j in seq_along(da_files)) {
       p_mat <- fread(da_files[j], header = TRUE, check.names = FALSE, data.table = FALSE)
       col_names <- colnames(p_mat)
-      mnp <- base_coords
+      ym_idx <- grep("^[0-9]{4}-[0-9]{2}$", col_names)
+      ym_dates <- as.Date(paste0(col_names[ym_idx], "-01"))
+      keep_idx <- ym_idx[ym_dates >= win[1] & ym_dates <= win[2]]
       
-      for (m_idx in 1:12) {
-        m_str <- sprintf("%02d", m_idx)
-        if (!is.null(dates_df) && ncol(dates_df) >= m_idx) {
-          vp <- paste(na.omit(dates_df[, m_idx]), collapse = "|")
-          col_ind <- grep(vp, col_names)
-          col_ind <- col_ind[grep(yr_pat, col_names[col_ind])]
-        } else {
-          col_ind <- grep(paste0(yr_pat, "[-_]", m_str, "$"), col_names)
-        }
-        
-        if (length(col_ind) == 1) {
-          temp_vec <- p_mat[, col_ind]
-        } else if (length(col_ind) > 1) {
-          temp_vec <- rowMeans(p_mat[, col_ind, drop = FALSE], na.rm = TRUE)
-        } else {
-          temp_vec <- rep(NA_real_, nrow(p_mat))
-        }
-        mnp <- cbind(mnp, temp_vec)
+      if (length(keep_idx) == 1) {
+        avg_df[[pars[j]]] <- p_mat[, keep_idx]
+      } else if (length(keep_idx) > 1) {
+        avg_df[[pars[j]]] <- rowMeans(p_mat[, keep_idx, drop = FALSE], na.rm = TRUE)
+      } else {
+        avg_df[[pars[j]]] <- NA_real_
       }
-      colnames(mnp) <- c(col_names[1:7], as.character(1:12))
-      avg_df[[pars[j]]] <- rowMeans(mnp[, 8:19, drop = FALSE], na.rm = TRUE)
     }
     
     fwrite(
@@ -154,16 +137,20 @@ for (ph in phases) {
   # ----------------------------------------------------------------------------
   # C. SaTScan Cluster Linkage & Linear Discriminant Analysis (Table S6)
   # ----------------------------------------------------------------------------
-  col_dbf <- file.path("data/satscan", paste0(ph_tag, ".col.dbf"))
-  gis_dbf <- file.path("data/satscan", paste0(ph_tag, ".gis.dbf"))
+  sat_dir <- file.path("data/satscan", ph)
+  col_candidates <- list.files(sat_dir, pattern = "\\.col\\.dbf$", full.names = TRUE)
+  gis_candidates <- list.files(sat_dir, pattern = "\\.gis\\.dbf$", full.names = TRUE)
   
-  if (file.exists(col_dbf) && file.exists(gis_dbf) && length(da_files) == length(pars)) {
+  if (length(col_candidates) >= 1 && length(gis_candidates) >= 1 && length(da_files) == length(pars)) {
+    col_dbf <- col_candidates[1]
+    gis_dbf <- gis_candidates[1]
+    
     df_col <- foreign::read.dbf(col_dbf)
     df_sig <- df_col[df_col$P_VALUE <= 0.05, "CLUSTER"]
     
     df_gis <- foreign::read.dbf(gis_dbf)
     df_gis_sig <- df_gis[df_gis$CLUSTER %in% df_sig, ]
-    df_gis_sig$LOC_ID <- as.numeric(df_gis_sig$LOC_ID)
+    df_gis_sig$LOC_ID <- as.numeric(as.character(df_gis_sig$LOC_ID))
     
     d <- sub_df
     d$classify <- 1
@@ -171,25 +158,25 @@ for (ph in phases) {
     d1 <- dplyr::left_join(d, df_gis_sig, by = "LOC_ID")
     d1[is.na(d1$CLUSTER), "classify"] <- 0
     
-    start_col <- ifelse(ph == "Phase I", "2019-12", ifelse(ph == "Phase II", "2021-07", "2022-01"))
     for (k in seq_along(da_files)) {
       p_dat <- fread(da_files[k], header = TRUE, check.names = FALSE, data.table = FALSE)
-      p_dat <- p_dat[, c(1:7, grep(start_col, names(p_dat)):ncol(p_dat))]
       fdf <- numeric(nrow(d1))
       for (i in seq_len(nrow(d1))) {
-        ym <- glob2rx(paste0(d1[i, "Year"], "*", d1[i, "Month"]))
-        tmp <- p_dat[, c(1:7, grep(ym, names(p_dat))), drop = FALSE]
-        tmp_dist <- tmp[tmp$DISTRICT == d1[i, "District"], , drop = FALSE]
-        if (nrow(tmp_dist) > 0 && ncol(tmp_dist) >= 8) {
-          v <- sapply(seq_len(nrow(tmp_dist)), function(j) {
-            geosphere::distm(c(d1[i, "long"], d1[i, "lat"]),
-                             c(tmp_dist[j, "long"], tmp_dist[j, "lat"]),
-                             fun = geosphere::distHaversine)
-          })
-          v[v == 0] <- Inf
-          fdf[i] <- tmp_dist[which.min(v), ncol(tmp_dist)]
+        ym <- sprintf("%04d-%02d", as.integer(d1[i, "Year"]), as.integer(d1[i, "Month"]))
+        if (ym %in% names(p_dat)) {
+          tmp_dist <- p_dat[p_dat$DISTRICT == d1[i, "District"], c("long", "lat", ym), drop = FALSE]
+          if (nrow(tmp_dist) > 0) {
+            v <- sapply(seq_len(nrow(tmp_dist)), function(j) {
+              geosphere::distm(c(d1[i, "long"], d1[i, "lat"]),
+                               c(tmp_dist[j, "long"], tmp_dist[j, "lat"]),
+                               fun = geosphere::distHaversine)
+            })
+            fdf[i] <- tmp_dist[which.min(v), ym]
+          } else {
+            fdf[i] <- NA_real_
+          }
         } else {
-          fdf[i] <- NA
+          fdf[i] <- NA_real_
         }
       }
       d1[[make.names(pars[k])]] <- fdf

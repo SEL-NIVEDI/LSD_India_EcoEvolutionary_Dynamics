@@ -150,7 +150,8 @@ for (ph in phases) {
       env_df$Rain_precipitation_rate <- env_df$Rain_precipitation_rate * 86400
     }
     
-    shp_env <- india_shp %>% left_join(env_df, by = c("DISTRICT" = "District"))
+    join_col <- if ("DISTRICT" %in% names(env_df)) "DISTRICT" else "District"
+    shp_env <- india_shp %>% left_join(env_df, by = setNames(join_col, "DISTRICT"))
     r_template <- terra::rast(terra::ext(terra::vect(shp_env)), resolution = 0.01745,
                               crs = terra::crs(terra::vect(shp_env)))
     

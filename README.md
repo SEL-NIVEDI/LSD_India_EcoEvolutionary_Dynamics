@@ -1,6 +1,8 @@
 # Evolutionary Bottlenecks and Ecological Corridors Drive the Continental Invasion of Lumpy Skin Disease Virus in India
 
-This repository contains the epidemiological dataset, district spatial boundary files, NCBI GenBank sequence accession table, and R analysis scripts supporting the study **"Evolutionary bottlenecks and ecological corridors drive the continental invasion of Lumpy Skin Disease virus in India"** (2019–2025).
+This archive contains the complete processed epidemiological datasets, district spatial boundary shapefiles, monthly gridded environmental layers, retrospective SaTScan cluster outputs, MAFFT-aligned viral genome sequences and phase metadata, PathoGVI verification guide, and R analysis scripts supporting the manuscript **"Evolutionary bottlenecks and ecological corridors drive the continental invasion of Lumpy Skin Disease virus in India"** (December 2019–August 2025).
+
+**Licence:** All datasets and original analysis scripts in this archive are shared under a **Creative Commons Attribution 4.0 International (CC-BY 4.0)** licence upon publication.
 
 ---
 
@@ -8,93 +10,135 @@ This repository contains the epidemiological dataset, district spatial boundary 
 
 ```text
 LSD_India_EcoEvolutionary_Dynamics/
-├── README.md                                        # Methodology overview, variable dictionary, and execution instructions
+├── README.md                                        # Full data dictionary, GUI parameters, PathoGVI guide, and execution instructions
 ├── data/
-│   ├── Book5_Final.csv                              # Primary district-level outbreak, demographic, and proximity/elevation dataset (3,883 rows; 1,257 district-month records)
-│   ├── LSD_genomic_metadata.csv                     # NCBI GenBank accession numbers and metadata for 27 Indian LSDV genomes (Table S2)
+│   ├── Book5_Final.csv                              # Primary processed district-level outbreak, demographic, and connectivity dataset (3,883 rows; 1,257 district-month records)
+│   ├── ARMA_Rt_up.csv                               # National monthly Rt (from Script 05) and 12 environmental covariates (2020-01 to 2025-12) for GARMA forecasting
+│   ├── LSD_genomic_metadata.csv                     # Master NCBI GenBank accession table for all 27 Indian LSDV genomes (Table S2)
 │   ├── 2011_Dist/                                   # District-level administrative boundary shapefile (.shp, .shx, .dbf, .prj)
-│   ├── da/                                          # Gridded monthly MODIS/GLDAS environmental parameter CSVs (12 parameters) + optional DatesMonth.csv
-│   └── satscan/                                     # SaTScan v10.1.2 retrospective cluster outputs (Phase_I.col.dbf, Phase_I.gis.dbf, etc.)
+│   ├── da/                                          # 12 monthly gridded MODIS/GLDAS environmental parameter CSVs (2019-12 to 2025-03)
+│   ├── satscan/                                     # SaTScan v10.1.2 retrospective cluster outputs for Phase I, Phase II, and Phase III
+│   └── genomics/                                    # Phase-wise MAFFT-aligned multi-FASTA files, metadata CSVs, and PathoGVI Quick Manual
+│       ├── phase1_aligned.fasta                     # Phase I alignment (n = 5 complete Indian LSDV genomes)
+│       ├── phase1_metadata.csv                      # Phase I sequence metadata for PathoGVI
+│       ├── phase2_aligned.fasta                     # Phase II alignment (n = 3 complete Indian LSDV genomes)
+│       ├── phase2_metadata.csv                      # Phase II sequence metadata for PathoGVI
+│       ├── phase3_aligned.fasta                     # Phase III alignment (n = 19 complete Indian LSDV genomes)
+│       ├── phase3_metadata.csv                      # Phase III sequence metadata for PathoGVI
+│       └── PathoGVI_Quick_Manual.txt                # Direct PathoGVI web-tool URL, password, and step-by-step reproducibility guide
 └── code/
-    ├── 01_Phase_Delineation_and_KM.R                # Phase stratification (10th pct), demographic coverage (Table 1), and Kaplan–Meier survival (Figure S1)
+    ├── 01_Phase_Delineation_and_KM.R                # Phase stratification (10th pct = 65.5), demographic coverage (Table 1), and Kaplan–Meier survival (Figure S1)
     ├── 02_Negative_Binomial_Regression.R            # Univariate Negative Binomial regression for roads, national highways, and elevation (Table S3)
-    ├── 03_Spatial_Autocorrelation_and_LDA.R         # Gridded parameter aggregation (data/da/), Global & Local Moran's I (Table S4), and LDA (Table S6)
-    ├── 04_ML_Climatic_Suitability_and_R0.R          # 11-model ML climatic suitability, RF+CT+SVM ensemble risk mapping (Figure 4), and district R0 (Table S10)
-    └── 05_GARMA_Rt_Forecast.R                       # Negative Binomial GARMA forecast of monthly Rt through December 2030 with 90% CI (Figure 5)
+    ├── 03_Spatial_Autocorrelation_and_LDA.R         # Phase environmental aggregation (data/da/), Global & Local Moran's I (Table S4), SaTScan linkage, and LDA (Table S6)
+    ├── 04_ML_Climatic_Suitability_and_R0.R          # 11-model ML climatic suitability, RF+CT+SVM ensemble mapping (Figure 4), and district R0 (Table S10)
+    ├── 05_National_Rt_Estimation_EpiEstim.R         # Parametric gamma serial interval, R0 estimation, and monthly national Rt estimation (EpiEstim)
+    └── 06_GARMA_Rt_Forecast.R                       # Negative Binomial GARMA forecast of monthly Rt through December 2030 with 90% CI (Figure 5)
 ```
 
 ---
 
-## Variable Dictionary (`data/Book5_Final.csv`)
+## Variable Dictionaries
 
-The primary dataset (`Book5_Final.csv`) comprises **3,883** georeferenced outbreak entries (**8,077** outbreaks; **4,013,979** affected bovines; **214,350** deaths) spanning **1,257** unique district–month records across India from December 2019 to August 2025:
+### 1. Primary Processed Outbreak Dataset (`data/Book5_Final.csv`)
+
+Comprises **3,883** georeferenced processed entries (**8,077** outbreaks; **4,013,979** affected bovines; **214,350** deaths) spanning **1,257** unique district–month records across India (December 2019–August 2025).
 
 | Column Name | Type | Units / Format | Description |
 | :--- | :--- | :--- | :--- |
 | `Id` | Integer | — | Unique record identifier (`1`–`3883`) |
-| `State` | String | — | Indian State or Union Territory name (31 states/UTs) |
-| `District` | String | — | District name harmonized to the 2011 Census district boundary layer |
+| `State` | String | — | Indian State or Union Territory name |
+| `District` | String | — | District name harmonized to `data/2011_Dist/2011_Dist.shp` |
 | `lat` | Numeric | Decimal degrees (°N) | Outbreak / district latitude (WGS 84) |
 | `long` | Numeric | Decimal degrees (°E) | Outbreak / district longitude (WGS 84) |
-| `Month` | Integer | `1`–`12` | Calendar month of outbreak report (`1` = January, `12` = December) |
-| `Year` | Integer | `2019`–`2025` | Calendar year of outbreak report |
-| `Date` | String | `YYYY-M` | Year–month identifier of outbreak occurrence |
+| `Month` | Integer | `1`–`12` | Calendar month (`1` = January, `12` = December) |
+| `Year` | Integer | `2019`–`2025` | Calendar year |
+| `Date` | String | `YYYY-M` | Year–month identifier |
 | `OB` | Integer | Count | Number of reported Lumpy Skin Disease outbreaks |
 | `Attack` | Integer | Count | Number of affected bovines (cases) |
 | `Death` | Integer | Count | Number of bovine deaths |
-| `Pop` | Integer | Headcount | District bovine (cattle and buffalo) population from the 20th Livestock Census |
-| `Road` | Numeric | Meters (m) | Shortest Euclidean distance to local roadway network (OpenStreetMap) |
-| `NH` | Numeric | Meters (m) | Shortest Euclidean distance to National Highway network (OpenStreetMap) |
-| `Railway` | Numeric | Meters (m) | Shortest Euclidean distance to railway network (OpenStreetMap) |
-| `Elevation` | Numeric | Meters (m) | Topographic elevation derived from DIVA-GIS DEM (`-9999` denotes sea-level/coastal nodata cells grouped within `<500 m`) |
+| `Pop` | Integer | Headcount | District bovine (cattle + buffalo) population (20th Livestock Census, DAHD) |
+| `Road` | Numeric | Meters (m) | Shortest Euclidean distance to local roadways (OpenStreetMap) |
+| `NH` | Numeric | Meters (m) | Shortest Euclidean distance to National Highways (OpenStreetMap) |
+| `Railway` | Numeric | Meters (m) | Shortest Euclidean distance to railways (OpenStreetMap) |
+| `Elevation` | Numeric | Meters (m) | Topographic elevation from DIVA-GIS DEM (`-9999` denotes coastal/sea-level nodata cells grouped in `<500 m`) |
+
+### 2. Monthly National Rt and Climatic Time Series (`data/ARMA_Rt_up.csv`)
+
+Contains 72 monthly rows (`2020-01` to `2025-12`) linking the monthly national Rt series estimated in `code/05_National_Rt_Estimation_EpiEstim.R` with national monthly environmental covariates used by `code/06_GARMA_Rt_Forecast.R`.
+
+| Column Name | Type | Units / Range | Description |
+| :--- | :--- | :--- | :--- |
+| `Time` | String | `YYYY-MM` | Year and month |
+| `Cases` | Numeric | Dimensionless (Rt) | Monthly national effective reproduction number (Rt) estimated via `EpiEstim` |
+| `LST` | Numeric | °C | Land surface temperature (MODIS `MOD11A2`) |
+| `NDVI` | Numeric | `-1` to `1` | Normalized Difference Vegetation Index (MODIS `MOD13A1`) |
+| `Humidity` | Numeric | `kg/kg` | Specific humidity (GLDAS v2 `GLDAS_NOAH025_M 2.1`) |
+| `AirT` | Numeric | `K` | Near-surface air temperature (GLDAS v2) |
+| `EVI` | Numeric | `-1` to `1` | Enhanced Vegetation Index (MODIS `MOD13A1`) |
+| `LAI` | Numeric | `m²/m²` | Leaf Area Index (MODIS `MOD15A2H`) |
+| `RF` | Numeric | `kg/m²/s` | Rainfall precipitation rate (GLDAS v2) |
+| `PET` | Numeric | `mm` | Potential evapotranspiration (MODIS `MOD16A2`) |
+| `SoilM` | Numeric | `kg/m²` | Soil moisture, 0–10 cm (GLDAS v2) |
+| `SurP` | Numeric | `Pa` | Surface atmospheric pressure (GLDAS v2) |
+| `Wind` | Numeric | `m/s` | Near-surface wind speed (GLDAS v2) |
+| `PotEvp` | Numeric | `W/m²` | Potential evaporation rate (GLDAS v2) |
+
+### 3. Monthly Gridded Environmental Layers (`data/da/`)
+
+Twelve CSV files (`India_AirT_f_inst.csv`, `India_EVI.csv`, `India_LAI.csv`, `India_LST.csv`, `India_NDVI.csv`, `India_PET.csv`, `India_PotEvap_tavg.csv`, `India_Rainf_f_tavg.csv`, `India_SoilMoi0_10cm_inst.csv`, `India_Sphqair_f_inst.csv`, `India_SurfP_f_inst.csv`, `India_Wind_f_inst.csv`), each containing 7 spatial header columns (`DISTRICT`, `ST_NM`, `ST_CEN_CD`, `DT_CEN_CD`, `censuscode`, `long`, `lat`) followed by 64 monthly columns (`2019-12` through `2025-03`) in the units listed above (see also Table S1).
 
 ---
 
-## Environmental Covariate Folder (`data/da/`) & SaTScan Folder (`data/satscan/`)
+## Software Versions & GUI Parameter Documentation
 
-* **`data/da/`:** Place the 12 gridded MODIS/GLDAS parameter CSV files (`Air Temperature`, `EVI`, `LAI`, `LST`, `NDVI`, `PET`, `Potential evaporation rate`, `Rain precipitation rate`, `Soil moisture`, `Specific humidity`, `Surface Pressure`, `Wind speed`) into `data/da/` (and `DatesMonth.csv` into `data/`). Script `03_Spatial_Autocorrelation_and_LDA.R` automatically aggregates these layers by phase (`India_Phase_I_pars.csv`, `India_Phase_II_pars.csv`, `India_Phase_III_pars.csv`) and extracts point-matched covariates for Linear Discriminant Analysis. *(Note: Because GitHub enforces a 100 MB per-file limit, if any raw multi-year grid CSV in `da/` exceeds 100 MB, include the phase-averaged `India_Phase_I_pars.csv`, `India_Phase_II_pars.csv`, and `India_Phase_III_pars.csv` files directly in `data/` or archive the raw grid CSVs on Zenodo.)*
-* **`data/satscan/`:** Place the phase-wise SaTScan v10.1.2 cluster output files (`Phase_I.col.dbf`, `Phase_I.gis.dbf`, `Phase_II.col.dbf`, `Phase_II.gis.dbf`, `Phase_III.col.dbf`, `Phase_III.gis.dbf`) here for automated LDA classification linkage.
-
----
-
-## Analytical Workflow & Methodology Summary
-
-1. **Temporal Stratification & Kaplan–Meier Survival (`code/01_Phase_Delineation_and_KM.R`):**
-   * Adopts the 10th percentile of monthly national case counts (`65.5` cases) as the minimum sustained transmission threshold to partition the epidemic into **Phase I** (Dec 2019–Feb 2021), **Phase II** (Jul 2021–Nov 2021), and **Phase III** (Jan 2022–Mar 2025) (`Table 1`, `Figure 1`).
-   * Fits phase-specific threshold-based Kaplan–Meier survival curves using 90th-percentile monthly attack cutoffs (`Figure S1`), coding only the first month of consecutive supra-threshold months as an incident episode.
-2. **Negative Binomial Regression (`code/02_Negative_Binomial_Regression.R`):**
-   * Fits univariate Negative Binomial regression models (`MASS::glm.nb`) across proximity bands for local roadways (`Road`), national highways (`NH`), and topographic elevation (`Elevation`), using `<2,000 m` and `<500 m` as reference categories (`Table S3`).
-3. **Environmental Aggregation, Spatial Autocorrelation & LDA (`code/03_Spatial_Autocorrelation_and_LDA.R`):**
-   * Aggregates the 12 gridded environmental layers in `data/da/` across Phases I–III, computes Global Moran's I and Anselin Local Moran's I (LISA) across districts using inverse-distance spatial weights (`Table S4`, `Figure S3`), links retrospective space–time discrete Poisson clusters from **SaTScan v10.1.2** (`Figure 3`, `Table S5`), and runs phase-wise Linear Discriminant Analysis (`MASS::lda`) and ANOVA screening at $p \le 0.05$ (`Table S6`).
-4. **Predictive Climatic Suitability Modelling & District $R_0$ (`code/04_ML_Climatic_Suitability_and_R0.R`):**
-   * Generates buffered pseudo-absences (`50–70 km` exclusion buffer, two replications per presence point, balanced at 0.5 prevalence) and evaluates **11 machine learning algorithms** (`GLM`, `GAM`, `RF`, `GBM`, `NNET`, `MARS`, `FDA`, `CT`, `SVM`, `NB`, `ADA`) across 8 metrics (`Accuracy`, `AUC`, `ERROR_RATE`, `F1_SCORE`, `KAPPA`, `LOGLOSS`, `ROC`, `TSS`; `Tables S7–S9`).
-   * Combines **Random Forest (RF)**, **Classification Tree (CT)**, and **Support Vector Machine (SVM)** via ensemble averaging to generate phase-wise climatic suitability surfaces (`Figure 4`), and estimates district-level basic reproduction numbers ($R_0$) via Attack Rate (`AR`), Exponential Growth (`EG`), and Maximum Likelihood (`ML`) methods (`Table S10`).
-5. **Time-Varying Reproduction Number ($R_t$) & GARMA Forecasting (`code/05_GARMA_Rt_Forecast.R`):**
-   * Fits a Negative Binomial GARMA model (`MASS::glm.nb`) to monthly $R_t$ (`EpiEstim` input series `data/ARMA_Rt_up.csv` with columns `Time`, `Cases`, `NDVI`, `AirT`, `EVI`, `RF`, `PET`, `SoilM`, `SurP`, `Wind`, `PotEvp`) incorporating annual and semi-annual harmonic terms, AR(1) lag, MA(1) deviance residual lag, and climatic covariates to project $R_t$ through December 2030 with 90% confidence intervals (`Figure 5`).
-6. **Phase-wise Genomic Vulnerability Assessment (`data/LSD_genomic_metadata.csv`, `Table 2`):**
-   * All 27 complete Indian LSDV genome sequences analysed across Phases I ($n = 5$), II ($n = 3$), and III ($n = 19$) are publicly available in NCBI GenBank under the accession numbers listed in `data/LSD_genomic_metadata.csv` (and `Table S2`).
-   * The genomic analysis used **PathoGVI** (Genomic Virulence Index Calculator), an in-house computational platform developed to estimate genomic virulence indices from pathogen sequence data using multiple algorithms and user-defined parameters. The software is currently under consideration for copyright registration, and the formal application is yet to be submitted. Therefore, the source code and access credentials are not publicly available at this stage. Upon reasonable request, restricted access to the platform may be granted to the editors and reviewers for scientific verification and reproducibility of the reported results, subject to confidentiality conditions.
+* **R (`v4.3`):** All statistical modelling, machine learning, R0/Rt estimation, and GARMA forecasting (`code/01`–`06`).
+* **SaTScan (`v10.1.2`):** Retrospective space–time discrete Poisson model; time aggregation = 2 months; maximum spatial cluster size = 8% of population at risk (Phase I, Phase II) / 7–8% sensitivity check (Phase III); maximum temporal window = 50% of phase duration; circular spatial window; 999 Monte Carlo replications; significance threshold p <= 0.05. Full outputs are archived in `data/satscan/Phase I/`, `Phase II/`, and `Phase III/`.
+* **ArcMap (`v10.8.2`) & QGIS (`v3.14`):** Global Moran's I and Anselin Local Moran's I (LISA) using inverse-distance spatial weights (`p <= 0.05`), Euclidean distance extraction for roads/highways, and cartographic visualization (Figures 2–4, Figures S2–S3).
+* **MAFFT (`v7`):** Phase-wise multiple sequence alignment of the 27 complete Indian LSDV genomes retrieved from NCBI GenBank (`data/genomics/phase1_aligned.fasta`, `phase2_aligned.fasta`, `phase3_aligned.fasta`).
 
 ---
 
-## How to Run
+## Phase-Wise Genomic Analysis (`data/genomics/` & PathoGVI Quick Manual)
 
-1. Clone or download this repository and set your R working directory to the root `LSD_India_EcoEvolutionary_Dynamics/` folder.
-2. Install required R packages (`R >= 4.3.0`):
+All 27 complete Indian LSDV genome sequences (Phase I: n = 5; Phase II: n = 3; Phase III: n = 19) are publicly available from **NCBI GenBank** under the accessions listed in `data/LSD_genomic_metadata.csv` (and Electronic Supplementary Material Table S2). Aligned multi-FASTA files and phase metadata CSVs are included directly in `data/genomics/`.
+
+The six genomic indices reported in **Table 2** were calculated using the **PathoGVI** web platform:
+
+* **Web Tool URL:** `https://14.139.153.105/gvi/login.html`
+* **Password:** `Sel#2027_nivedi`
+
+### GVI Quick Manual
+1. Open the web tool (`https://14.139.153.105/gvi/login.html`) and log in with the password above.
+2. Upload the aligned multi-FASTA (`data/genomics/phase1_aligned.fasta`, `phase2_aligned.fasta`, or `phase3_aligned.fasta`).
+3. Upload the metadata CSV (`data/genomics/phase1_metadata.csv`, `phase2_metadata.csv`, or `phase3_metadata.csv`).
+4. Set **Organism class** to `Virus` and **Genome type** to `DNA`.
+5. Set **Host codon table** to `Cattle` and **Generation time** to `LSD`.
+6. Leave all advanced options and index weights at default.
+7. Press **Compute GVI** and wait for it to finish.
+8. Interpret the result (reproducing Table 2: nucleotide diversity pi, pairwise genetic distance, mutation burden, dN/dS ratio, Codon Adaptation Index [CAI], and GC deviation).
+
+---
+
+## How to Run the R Pipeline
+
+1. Download and unzip this archive, and set your R working directory to the root `LSD_India_EcoEvolutionary_Dynamics/` folder.
+2. Install required packages (`R >= 4.3.0`):
    ```r
    install.packages(c(
-     "dplyr", "tidyr", "data.table", "openxlsx", "ggplot2", "MASS",
-     "survival", "survminer", "foreign", "sf", "spdep", "terra",
-     "geosphere", "mgcv", "gbm", "randomForest", "mda", "earth",
-     "nnet", "rpart", "caret", "kernlab", "e1071", "ada", "pROC",
-     "psych", "Metrics", "ModelMetrics", "R0", "zoo", "lubridate"
+     "dplyr", "tidyr", "tidyverse", "data.table", "openxlsx", "ggplot2",
+     "plotly", "scales", "chron", "MASS", "survival", "survminer", "foreign",
+     "sf", "spdep", "terra", "geosphere", "mgcv", "gbm", "randomForest",
+     "mda", "earth", "nnet", "rpart", "caret", "kernlab", "e1071", "ada",
+     "pROC", "psych", "Metrics", "ModelMetrics", "R0", "EpiEstim",
+     "incidence", "zoo", "lubridate"
    ))
    ```
-3. Run the scripts sequentially:
+3. Run scripts `01` through `06` sequentially:
    ```r
    source("code/01_Phase_Delineation_and_KM.R")
    source("code/02_Negative_Binomial_Regression.R")
    source("code/03_Spatial_Autocorrelation_and_LDA.R")
    source("code/04_ML_Climatic_Suitability_and_R0.R")
-   source("code/05_GARMA_Rt_Forecast.R") # Requires data/ARMA_Rt_up.csv
+   source("code/05_National_Rt_Estimation_EpiEstim.R")
+   source("code/06_GARMA_Rt_Forecast.R")
    ```

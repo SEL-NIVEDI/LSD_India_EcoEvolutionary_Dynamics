@@ -1,0 +1,27 @@
+PathoGVI (Genomic Virulence Index Calculator) — Quick Manual & Reviewer Access
+==============================================================================
+
+Web Tool URL : https://14.139.153.105/gvi/login.html
+Password     : Sel#2027_nivedi
+
+Input Files Included in This Folder (data/genomics/)
+----------------------------------------------------
+- Phase I   (n = 5 genomes):  phase1_aligned.fasta  +  phase1_metadata.csv
+- Phase II  (n = 3 genomes):  phase2_aligned.fasta  +  phase2_metadata.csv
+- Phase III (n = 19 genomes): phase3_aligned.fasta  +  phase3_metadata.csv
+
+Note: All 27 complete Indian LSDV genomes are publicly available on NCBI GenBank
+(see data/LSD_genomic_metadata.csv and Electronic Supplementary Material Table S2).
+Metadata CSVs are matched automatically by sequence_id against the aligned FASTA files.
+
+GVI Quick Manual (Reproducing Table 2 for Each Phase)
+-----------------------------------------------------
+1. Open the web tool: https://14.139.153.105/gvi/login.html and log in with Password: Sel#2027_nivedi
+2. Upload the aligned multi-FASTA (e.g., phase1_aligned.fasta).
+3. Upload the metadata CSV (e.g., phase1_metadata.csv).
+4. Set Organism class to Virus and Genome type to DNA.
+5. Set Host codon table to Cattle and Generation time to LSD.
+6. Leave all advanced options and index weights at default.
+7. Press Compute GVI and wait for it to finish.
+8. Interpret the result (Table 2: nucleotide diversity pi, pairwise genetic distance,
+   mutation burden, dN/dS ratio, Codon Adaptation Index [CAI], and GC deviation).
